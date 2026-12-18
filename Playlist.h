@@ -160,6 +160,9 @@ else{
     p->prev->next = p->next;
     p->next->prev = p->prev;
 }
+if(current == p){
+  current = nullptr;
+}
 delete p;
 size--;
 cout<<"Song deleted successfully"<<endl;

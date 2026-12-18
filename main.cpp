@@ -9,14 +9,13 @@
 using namespace std;
 
 
-void playlistOptions(Playlist<Song>& myPlaylist, Song library[], int SongNum);
-void songOptions(Playlist<Song>& myPlaylist, SongStack<Song>& RecentlyPlayed);
+void playlistOptions(Playlist<Song> myPlaylist[],int& activeplayist ,int& playlistCount , Song library[], int SongNum);
+void songOptions(Playlist<Song> myPlaylist[],int activeplaylist , SongStack<Song>& RecentlyPlayed);
 void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory);
-void libraryOptions(Song library[], int SongNum);
 
 int main()
 {
-
+int activeplaylist = -1;
 int SongNum = 14;
 Song library[SongNum]={{1 , "No One Noticed" , "The Marias" , 1350017178 ,"MP3s/The Marías - No One Noticed.mp3"},
                 {2 , "The Corner" , "MINOVA" , 429028,"MP3s/The Corner.mp3" },
@@ -36,7 +35,8 @@ Song library[SongNum]={{1 , "No One Noticed" , "The Marias" , 1350017178 ,"MP3s/
 
 
 
-Playlist<Song> myPlaylist;
+Playlist<Song> myplaylist[10];
+int playlistCount = 0;
 SongBST<Song> searchtree;
 SongStack<Song> SearchHistory;
 SongStack<Song> RecentlyPlayed;
@@ -58,7 +58,6 @@ do {
 cout << "1. Playlist Options" << endl;
 cout << "2. Song Options" << endl;
 cout << "3. Search Options" << endl;
-cout << "4. Library Options" << endl;
 cout << "0. Exit" << endl;
 
 cout << "Enter your choice: ";
@@ -66,19 +65,15 @@ cin >> choice;
 
 switch (choice) {
 case 1:
-playlistOptions(myPlaylist, library , SongNum);
+playlistOptions(myplaylist,activeplaylist,playlistCount, library , SongNum);
 break;
 
 case 2:
-songOptions(myPlaylist,RecentlyPlayed);
+songOptions(myplaylist ,activeplaylist ,RecentlyPlayed);
 break;
 
 case 3:
 searchOptions(searchtree , SearchHistory);
-break;
-
-case 4:
-libraryOptions(library , SongNum);
 break;
 
 case 0:
@@ -96,17 +91,17 @@ return 0;
 }
 
 
-void playlistOptions(Playlist<Song>& myPlaylist, Song library[], int SongNum){
+void playlistOptions(Playlist<Song> myPlaylist[],int& activeplaylist,int& playlistCount, Song library[], int SongNum){
 int choice;
-
 do{
 cout << "\n========== PLAYLIST OPTIONS ==========\n";
 cout <<"1. Create Playlist"<<endl;
-cout<<"2. display Library"<<endl;
+cout<<"2. Select Playlist"<<endl;
 cout <<"3. Add Song"<<endl;
 cout <<"4. Delete Song"<<endl;
 cout <<"5. Display Playlist"<<endl;
-cout <<"6. Count Songs"<<endl;
+cout<<"6. Display Library"<<endl;
+cout <<"7. Count Songs"<<endl;
 cout << "0. Back to Main Menu\n";
 cout << "======================================\n";
 cout << "Enter choice: ";
@@ -115,19 +110,49 @@ cin >> choice;
 switch (choice) {
 case 1:{
 string playlistName;
+if(playlistCount == 10){
+    cout<<"Maximum number of playlists reached"<<endl;
+    break;
+}
 cout<<"Enter playlist name"<<endl;
 cin.ignore();
 getline(cin , playlistName);
-myPlaylist.editPlaylistName(playlistName);
-cout<<"Playlist created successfully!"<<endl;
+myPlaylist[playlistCount++].editPlaylistName(playlistName);
+cout<<"Playlist created "<<endl;
 break;
 }
+
 case 2:{
-cout<<"Latest hits:"<<endl;
-displayLibrary(library , SongNum);
+if (playlistCount == 0) {
+cout << "No playlists created yet!" << endl;
 break;
 }
+
+for (int i = 0; i < playlistCount; i++) {
+cout << i + 1 << ". "<< myPlaylist[i].getPlaylistName() << endl;
+}
+
+int playlistchoice;
+cout << "Choose a playlist: ";
+cin >> playlistchoice;
+
+if (playlistchoice < 1 || playlistchoice > playlistCount) {
+cout << "Invalid choice!" << endl;
+break;
+}
+
+activeplaylist = playlistchoice - 1;
+cout << "Selected: "<< myPlaylist[activeplaylist].getPlaylistName() << endl;
+break;
+}
+
+
 case 3:{
+if (activeplaylist == -1) {
+cout << "Please select a playlist first!" << endl;
+break;
+}
+
 int ID;
 cout<<"Latest hits:"<<endl;
 displayLibrary(library, SongNum);
@@ -138,16 +163,16 @@ cin >> ID;
 Song* selectedSong = findSongByID(library, SongNum, ID);
 
 if(selectedSong != nullptr){
-if(myPlaylist.SongCount()== 0){
-myPlaylist.addSongBack(selectedSong);
+if(myPlaylist[activeplaylist].SongCount()== 0){
+myPlaylist[activeplaylist].addSongBack(selectedSong);
 }
-else if(myPlaylist.SongCount()!= 0){
+else if(myPlaylist[activeplaylist].SongCount()!= 0){
   cout<<"Current playlist:"<<endl;
- myPlaylist.displayPlaylist();
+ myPlaylist[activeplaylist].displayPlaylist();
  int pos;
 cout<<"Which position do you want to put the song at"<<endl;
 cin>>pos;
-myPlaylist.addSongAt(selectedSong , pos-1);
+myPlaylist[activeplaylist].addSongAt(selectedSong , pos-1);
 }
 
 }
@@ -159,28 +184,38 @@ else{
 break;
 }
 case 4:{
+if (activeplaylist == -1) {
+    cout << "Please select a playlist first!" << endl;
+break;
+}
+
 int ID;
 
-if (myPlaylist.SongCount() == 0) {
+if (myPlaylist[activeplaylist].SongCount() == 0) {
 cout << "Your playlist is empty!\n";
 break;
 }
 
-myPlaylist.displayPlaylist();
+myPlaylist[activeplaylist].displayPlaylist();
 
 cout << "Enter the ID of the song to delete:"<<endl;
 cin >> ID;
 
-myPlaylist.deleteSong(ID);
+myPlaylist[activeplaylist].deleteSong(ID);
 break;
 }
 case 5:{
-cout<<"Current playlist:"<<endl;
-myPlaylist.displayPlaylist();
+cout<<"Current playlist: " <<myPlaylist[activeplaylist].getPlaylistName()<<endl;
+myPlaylist[activeplaylist].displayPlaylist();
 break;
 }
 case 6:{
-cout<<myPlaylist.SongCount();
+cout<<"Latest hits:"<<endl;
+displayLibrary(library , SongNum);
+break;
+}
+case 7:{
+cout<<myPlaylist[activeplaylist].SongCount();
 break;
 }
 case 0:{
@@ -196,7 +231,7 @@ default:{
 
 
 
-void songOptions(Playlist<Song>& myPlaylist,SongStack<Song>& RecentlyPlayed) {
+void songOptions(Playlist<Song> myPlaylist[],int activeplaylist ,SongStack<Song>& RecentlyPlayed) {
 
 int choice;
 vector<Song*> shuffledSongs;
@@ -219,13 +254,13 @@ cin >> choice;
 
 switch (choice) {
 case 1: {
-    if (myPlaylist.SongCount() == 0) {
+    if (myPlaylist[activeplaylist].SongCount() == 0) {
 cout << "Your playlist is empty!\n";
     break;
 }
 
-Song* song = myPlaylist.setCurrentSong(
-    myPlaylist.getFirstSongID()
+Song* song = myPlaylist[activeplaylist].setCurrentSong(
+    myPlaylist[activeplaylist].getFirstSongID()
 );
 
 startSong(song, RecentlyPlayed);
@@ -242,7 +277,7 @@ if(shuffleIndex == shuffledSongs.size()){
 }
 
  else{
-Song* song = myPlaylist.nextSong();
+Song* song = myPlaylist[activeplaylist].nextSong();
 
 if (song == nullptr) {
 cout << "Your playlist is empty!\n";
@@ -255,7 +290,7 @@ startSong(song, RecentlyPlayed);
 }
 
 case 3: {
-Song* song = myPlaylist.previousSong();
+Song* song = myPlaylist[activeplaylist].previousSong();
 
 if (song == nullptr) {
 cout << "Your playlist is empty!\n";
@@ -272,13 +307,13 @@ break;
 }
 
 case 5: {
-if (myPlaylist.SongCount() == 0) {
+if (myPlaylist[activeplaylist].SongCount() == 0) {
     cout << "Your playlist is empty" << endl;
 break;
 }
 
 SongTree<Song> shuffle;
-myPlaylist.buildTree(shuffle);
+myPlaylist[activeplaylist].buildTree(shuffle);
 
 cout<<"Which method of shuffle do you want"<<endl;
 cout<<"1. preorder"<<endl;
@@ -404,9 +439,5 @@ cout << "Invalid choice!" << endl;
 break;
 }
 } while (Searchchoice != 0);
-
-}
-void libraryOptions(Song library[], int SongNum){
-
 
 }
