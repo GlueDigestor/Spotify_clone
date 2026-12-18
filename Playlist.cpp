@@ -58,7 +58,7 @@ else {
 }
 
 size++;
-cout << "Song successfully added" << endl;
+
 }
 
 template<class T>

@@ -85,6 +85,7 @@ Song* selectedSong = findSongByID(library, SongNum, ID);
 if(selectedSong != nullptr){
 if(myPlaylist[activeplaylist].SongCount()== 0){
 myPlaylist[activeplaylist].addSongBack(selectedSong);
+cout << "Song successfully added" << endl;
 }
 else if(myPlaylist[activeplaylist].SongCount()!= 0){
   cout<<"Current playlist:"<<endl;
@@ -520,7 +521,7 @@ break;
 
 }
 
-void favoritesOptions(Playlist<Song>& Favorites, Song library[], int SongNum) {
+void favoritesOptions(Playlist<Song>& Favorites, Song library[], int SongNum){
 int choice;
 do {
 cout << "\n===== FAVORITES OPTIONS =====" << endl;

@@ -10,7 +10,7 @@
 	"SongStack.h"
 	"miniaudio.h"
 
-1797622264 source:d:\g\c++\data project\main.cpp
+1797623328 source:d:\g\c++\data project\main.cpp
 	<iostream>
 	"Song.h"
 	"Playlist.h"
@@ -169,4 +169,15 @@
 	<string>
 	<filesystem>
 	<vector>
+
+1797623328 source:d:\g\c++\data project\menu.cpp
+	<iostream>
+	<vector>
+	"Menu.h"
+	"SongTree.h"
+
+1797622955 d:\g\c++\data project\menu.h
+	"Playlist.h"
+	"SongStack.h"
+	"SongBST.h"
 
