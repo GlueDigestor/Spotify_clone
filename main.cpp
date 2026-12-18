@@ -1,0 +1,408 @@
+#include <iostream>
+#include "Song.h"
+#include "Playlist.h"
+#include "SongTree.h"
+#include "SongBST.h"
+#include "SongStack.h"
+#include "miniaudio.h"
+
+using namespace std;
+
+
+void playlistOptions(Playlist<Song>& myPlaylist, Song library[], int SongNum);
+void songOptions(Playlist<Song>& myPlaylist, SongStack<Song>& RecentlyPlayed);
+void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory);
+void libraryOptions(Song library[], int SongNum);
+
+int main()
+{
+
+int SongNum = 14;
+Song library[SongNum]={{1 , "No One Noticed" , "The Marias" , 1350017178 ,"MP3s/The Marías - No One Noticed.mp3"},
+                {2 , "The Corner" , "MINOVA" , 429028,"MP3s/The Corner.mp3" },
+                {3 , "For the First Time" , "Mac DeMarco" , 1090642983,"MP3s/For the First Time.mp3"},
+                {4 , "Chamber Of Reflection" , "Mac Demarco" , 1252570875 , "MP3s/Chamber Of Reflection.mp3"},
+                {5 , "Not allowed" , "TV Girl" , 1403815314 , "MP3s/Tv Girl - Not Allowed.mp3"},
+                {6 , "Hotel California" , "Eagles" , 2427794353 , "MP3s/Eagles - Hotel California (Official Audio).mp3"},
+                {7 , "Be My Baby" , "The Ronettes" , 1082410317 , "MP3s/The Ronettes - Be My Baby (Official Audio).mp3"},
+                {8 , "The Rubberband Man" , "The Spinners" , 226027786 ,"MP3s/The Rubberband Man.mp3"},
+                {9 , "Banana Pancakes" ,"Jack Johnson" , 785435380 , "MP3s/Banana Pancakes.mp3"},
+                {10 , "Dream A Little Dream of Me", "Doris Day" ,52876408 , "MP3s/Doris Day - Dream A Little Dream of Me.mp3" },
+                {11, "Baby Come Home 2 / Valentine" , "The Neighbourhood" ,273923606 , "MP3s/The Neighbourhood - Baby Came Home 2 Valentines.mp3"},
+                {12, "Champagne Coast" , "Blood Orange" , 733632810 , "MP3s/Blood Orange - Champagne Coast.mp3"},
+                {13, "Chariot" , "Beach House",14469553, "MP3s/Beach House - Chariot.mp3"},
+                {14, "Let Down (Remastered)" ,"Radio Head" , 1051616396, "MP3s/Let Down (Remastered).mp3"}};
+
+
+
+
+Playlist<Song> myPlaylist;
+SongBST<Song> searchtree;
+SongStack<Song> SearchHistory;
+SongStack<Song> RecentlyPlayed;
+
+for(int i=0; i<SongNum; i++){
+    searchtree.insertTitle(&library[i]);
+    searchtree.insertArtist(&library[i]);
+}
+initializeAudio();
+string username;
+cout<<"=================== MP3 PLAYER ==================="<<endl;
+cout<<"Enter your username: ";
+getline(cin,username);
+cout<<endl;
+cout<<"Welcome,"<<username<<"!"<<endl;
+int choice;
+
+do {
+cout << "1. Playlist Options" << endl;
+cout << "2. Song Options" << endl;
+cout << "3. Search Options" << endl;
+cout << "4. Library Options" << endl;
+cout << "0. Exit" << endl;
+
+cout << "Enter your choice: ";
+cin >> choice;
+
+switch (choice) {
+case 1:
+playlistOptions(myPlaylist, library , SongNum);
+break;
+
+case 2:
+songOptions(myPlaylist,RecentlyPlayed);
+break;
+
+case 3:
+searchOptions(searchtree , SearchHistory);
+break;
+
+case 4:
+libraryOptions(library , SongNum);
+break;
+
+case 0:
+cout << "Goodbye!" << endl;
+break;
+default:
+cout << "Invalid choice!" << endl;
+}
+
+} while (choice != 0);
+
+
+shutdownAudio();
+return 0;
+}
+
+
+void playlistOptions(Playlist<Song>& myPlaylist, Song library[], int SongNum){
+int choice;
+
+do{
+cout << "\n========== PLAYLIST OPTIONS ==========\n";
+cout <<"1. Create Playlist"<<endl;
+cout<<"2. display Library"<<endl;
+cout <<"3. Add Song"<<endl;
+cout <<"4. Delete Song"<<endl;
+cout <<"5. Display Playlist"<<endl;
+cout <<"6. Count Songs"<<endl;
+cout << "0. Back to Main Menu\n";
+cout << "======================================\n";
+cout << "Enter choice: ";
+cin >> choice;
+
+switch (choice) {
+case 1:{
+string playlistName;
+cout<<"Enter playlist name"<<endl;
+cin.ignore();
+getline(cin , playlistName);
+myPlaylist.editPlaylistName(playlistName);
+cout<<"Playlist created successfully!"<<endl;
+break;
+}
+case 2:{
+cout<<"Latest hits:"<<endl;
+displayLibrary(library , SongNum);
+break;
+}
+case 3:{
+int ID;
+cout<<"Latest hits:"<<endl;
+displayLibrary(library, SongNum);
+
+cout << "Enter Song ID: ";
+cin >> ID;
+
+Song* selectedSong = findSongByID(library, SongNum, ID);
+
+if(selectedSong != nullptr){
+if(myPlaylist.SongCount()== 0){
+myPlaylist.addSongBack(selectedSong);
+}
+else if(myPlaylist.SongCount()!= 0){
+  cout<<"Current playlist:"<<endl;
+ myPlaylist.displayPlaylist();
+ int pos;
+cout<<"Which position do you want to put the song at"<<endl;
+cin>>pos;
+myPlaylist.addSongAt(selectedSong , pos-1);
+}
+
+}
+else{
+    cout<<"Song doesn't exist"<<endl;
+    break;
+}
+
+break;
+}
+case 4:{
+int ID;
+
+if (myPlaylist.SongCount() == 0) {
+cout << "Your playlist is empty!\n";
+break;
+}
+
+myPlaylist.displayPlaylist();
+
+cout << "Enter the ID of the song to delete:"<<endl;
+cin >> ID;
+
+myPlaylist.deleteSong(ID);
+break;
+}
+case 5:{
+cout<<"Current playlist:"<<endl;
+myPlaylist.displayPlaylist();
+break;
+}
+case 6:{
+cout<<myPlaylist.SongCount();
+break;
+}
+case 0:{
+break;
+}
+default:{
+    cout << "Invalid choice!\n";
+}
+}
+
+    } while (choice != 0);
+}
+
+
+
+void songOptions(Playlist<Song>& myPlaylist,SongStack<Song>& RecentlyPlayed) {
+
+int choice;
+vector<Song*> shuffledSongs;
+int shuffleIndex = -1;
+bool shuffleMode = false;
+
+do {
+cout << "\n========== SONG OPTIONS ==========\n";
+cout << "1. Play Playlist"<<endl;
+cout << "2. Next Song"<<endl;
+cout << "3. Previous Song"<<endl;
+cout<<"4. Pause / Resume"<<endl;
+cout << "5. Shuffle Playlist"<<endl;
+cout << "6. Last Played Song"<<endl;
+cout << "0. Back to Main Menu"<<endl;
+cout << "==================================\n";
+cout << "Enter choice: "<<endl;
+
+cin >> choice;
+
+switch (choice) {
+case 1: {
+    if (myPlaylist.SongCount() == 0) {
+cout << "Your playlist is empty!\n";
+    break;
+}
+
+Song* song = myPlaylist.setCurrentSong(
+    myPlaylist.getFirstSongID()
+);
+
+startSong(song, RecentlyPlayed);
+break;
+}
+
+case 2: {
+if(shuffleMode){
+shuffleIndex++;
+if(shuffleIndex == shuffledSongs.size()){
+    shuffleIndex =0;
+}
+ startSong(shuffledSongs[shuffleIndex] , RecentlyPlayed);
+}
+
+ else{
+Song* song = myPlaylist.nextSong();
+
+if (song == nullptr) {
+cout << "Your playlist is empty!\n";
+break;
+}
+startSong(song, RecentlyPlayed);
+
+ }
+ break;
+}
+
+case 3: {
+Song* song = myPlaylist.previousSong();
+
+if (song == nullptr) {
+cout << "Your playlist is empty!\n";
+break;
+}
+
+startSong(song, RecentlyPlayed);
+break;
+}
+
+case 4: {
+pauseSong();
+break;
+}
+
+case 5: {
+if (myPlaylist.SongCount() == 0) {
+    cout << "Your playlist is empty" << endl;
+break;
+}
+
+SongTree<Song> shuffle;
+myPlaylist.buildTree(shuffle);
+
+cout<<"Which method of shuffle do you want"<<endl;
+cout<<"1. preorder"<<endl;
+cout<<"2. inorder"<<endl;
+cout<<"3. postorder"<<endl;
+int shuffleChoice;
+cin>> shuffleChoice;
+
+switch(shuffleChoice){
+case 1:{
+shuffledSongs = shuffle.preorder();
+break;
+}
+case 2:{
+shuffledSongs = shuffle.inorder();
+break;
+}
+case 3:{
+ shuffledSongs= shuffle.postorder();
+break;
+}
+default:{
+cout<<"Invalid choice"<<endl;
+break;
+}
+}
+
+if (!shuffledSongs.empty() && shuffleChoice >= 1 && shuffleChoice <= 3) {
+shuffleMode = true;
+shuffleIndex = 0;
+startSong(shuffledSongs[shuffleIndex], RecentlyPlayed);
+}
+
+break;
+}
+
+case 6: {
+StackNode<Song>* Lastsong = RecentlyPlayed.peek();
+if(Lastsong == nullptr){
+    cout<<"You haven't played any songs yet"<<endl;
+}
+else{
+    cout<<"Last played song:"<<Lastsong->song->title<<" by "<<Lastsong->song->artist<<endl;
+}
+break;
+}
+
+case 0:
+break;
+
+default:
+cout << "Invalid choice!\n";
+}
+
+} while (choice != 0);
+}
+
+
+void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory){
+int Searchchoice;
+do{
+cout << "\n===== SEARCH OPTIONS =====" << endl;
+cout << "1. Search by Title" << endl;
+cout << "2. Search by Artist" << endl;
+cout << "3. Display Search History" << endl;
+cout << "0. Back to Main Menu" << endl;
+
+cout << "Enter your choice: ";
+
+cin >> Searchchoice;
+switch (Searchchoice) {
+
+case 1: {
+string title;
+cout<<"Enter song title"<<endl;
+cin.ignore();
+getline(cin, title);
+
+Song* foundsong = searchtree.searchTitle(title);
+
+if(foundsong == nullptr){
+    cout<<"Song doesn't exist!"<<endl;
+}
+else{
+    cout<<"Song found: "<<foundsong->title<<" - " <<foundsong->artist<<endl;
+    SearchHistory.push(foundsong);
+}
+break;
+}
+
+case 2: {
+string artist;
+
+cout << "Enter artist name: ";
+cin.ignore();
+getline(cin, artist);
+
+vector<Song*> foundSongs = searchtree.searchArtist(artist);
+
+if (foundSongs.empty()) {
+    cout << "Artist doesn't exist!" << endl;
+}
+else {
+for (int i = 0; i < foundSongs.size(); i++) {
+cout << foundSongs[i]->artist << " - "<< foundSongs[i]->title << endl;
+SearchHistory.push(foundSongs[i]);
+    }
+}
+
+break;
+}
+
+case 3: {
+SearchHistory.displaySearchHistory();
+break;
+}
+case 0:
+break;
+default:
+cout << "Invalid choice!" << endl;
+break;
+}
+} while (Searchchoice != 0);
+
+}
+void libraryOptions(Song library[], int SongNum){
+}

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="Data Project" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/Data Project" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="../Data Project" />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-g" />
+				</Compiler>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/Data Project" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="../Data Project" />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+			<Add option="-fexceptions" />
+		</Compiler>
+		<Unit filename="MP3s/Banana Pancakes.mp3" />
+		<Unit filename="MP3s/Beach House - Chariot.mp3" />
+		<Unit filename="MP3s/Blood Orange - Champagne Coast.mp3" />
+		<Unit filename="MP3s/Chamber Of Reflection.mp3" />
+		<Unit filename="MP3s/Doris Day - Dream A Little Dream of Me.mp3" />
+		<Unit filename="MP3s/Eagles - Hotel California (Official Audio).mp3" />
+		<Unit filename="MP3s/For the First Time.mp3" />
+		<Unit filename="MP3s/Jim Croce - Bad Boy Leroy Brown-HQ.mp3" />
+		<Unit filename="MP3s/The Corner.mp3" />
+		<Unit filename="MP3s/The Marías - No One Noticed.mp3" />
+		<Unit filename="MP3s/The Neighbourhood - Baby Came Home 2 Valentines.mp3" />
+		<Unit filename="MP3s/The Ronettes - Be My Baby (Official Audio).mp3" />
+		<Unit filename="MP3s/The Rubberband Man.mp3" />
+		<Unit filename="MP3s/Tv Girl - Not Allowed.mp3" />
+		<Unit filename="Playlist.h" />
+		<Unit filename="Song.cpp" />
+		<Unit filename="Song.h" />
+		<Unit filename="SongBST.h" />
+		<Unit filename="SongStack.h" />
+		<Unit filename="SongTree.h" />
+		<Unit filename="main.cpp" />
+		<Unit filename="miniaudio.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="miniaudio.h" />
+		<Extensions />
+	</Project>
+</CodeBlocks_project_file>
