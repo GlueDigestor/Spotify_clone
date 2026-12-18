@@ -12,6 +12,7 @@ using namespace std;
 void playlistOptions(Playlist<Song> myPlaylist[],int& activeplayist ,int& playlistCount , Song library[], int SongNum);
 void songOptions(Playlist<Song> myPlaylist[],int activeplaylist , SongStack<Song>& RecentlyPlayed);
 void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory);
+void favoritesOptions(Playlist<Song>& Favorites, Song library[], int SongNum);
 
 int main()
 {
@@ -37,6 +38,7 @@ Song library[SongNum]={{1 , "No One Noticed" , "The Marias" , 1350017178 ,"MP3s/
 
 Playlist<Song> myplaylist[10];
 int playlistCount = 0;
+Playlist<Song> Favorites;
 SongBST<Song> searchtree;
 SongStack<Song> SearchHistory;
 SongStack<Song> RecentlyPlayed;
@@ -58,24 +60,29 @@ do {
 cout << "1. Playlist Options" << endl;
 cout << "2. Song Options" << endl;
 cout << "3. Search Options" << endl;
+cout << "4. Favorites Options"<<endl;
 cout << "0. Exit" << endl;
 
 cout << "Enter your choice: ";
 cin >> choice;
 
 switch (choice) {
-case 1:
+case 1:{
 playlistOptions(myplaylist,activeplaylist,playlistCount, library , SongNum);
 break;
-
-case 2:
+}
+case 2:{
 songOptions(myplaylist ,activeplaylist ,RecentlyPlayed);
 break;
-
-case 3:
+}
+case 3:{
 searchOptions(searchtree , SearchHistory);
 break;
-
+}
+case 4:{
+favoritesOptions(Favorites , library , SongNum);
+break;
+}
 case 0:
 cout << "Goodbye!" << endl;
 break;
@@ -102,6 +109,8 @@ cout <<"4. Delete Song"<<endl;
 cout <<"5. Display Playlist"<<endl;
 cout<<"6. Display Library"<<endl;
 cout <<"7. Count Songs"<<endl;
+cout <<"8. Rename playlist"<<endl;
+cout<<"9. Delete playlist"<<endl;
 cout << "0. Back to Main Menu\n";
 cout << "======================================\n";
 cout << "Enter choice: ";
@@ -222,12 +231,72 @@ break;
 case 7:{
 if (activeplaylist == -1) {
 cout << "Please select a playlist first" << endl;
-break;
 }
-
 cout<<myPlaylist[activeplaylist].SongCount();
 break;
 }
+
+case 8:{
+if(playlistCount == 0){
+    cout<<"No playlists available"<<endl;
+    break;
+}
+cout<<"\n===== YOUR PLAYLISTS ====="<<endl;
+
+for(int i =0; i< playlistCount; i++){
+    cout<< i+1<<". "<<myPlaylist[i].getPlaylistName()<<endl;
+}
+int renamechoice;
+cout<<"Select the playlist you want to rename"<<endl;
+cin>> renamechoice;
+
+if(renamechoice < 1 || renamechoice > playlistCount){
+    cout<<"invalid playlist"<<endl;
+    break;
+}
+string newname;
+cout<<"Enter the new playlist name: "<<endl;
+cin.ignore();
+getline(cin , newname);
+myPlaylist[renamechoice-1].editPlaylistName(newname);
+cout<<"Playlist renamed sucessfully"<<endl;
+
+break;
+}
+
+case 9:{
+if (playlistCount == 0) {
+cout << "No playlists available!" << endl;
+break;
+}
+cout<<"\n===== YOUR PLAYLISTS ====="<<endl;
+
+for(int i =0; i< playlistCount; i++){
+    cout<< i+1<<". "<<myPlaylist[i].getPlaylistName()<<endl;
+}
+cout<<"Select the playlist you want to delete"<<endl;
+int deletechoice;
+cin>>deletechoice;
+
+if(deletechoice < 1 || deletechoice > playlistCount){
+cout<<"invalid playlist"<<endl;
+break;
+}
+int deleteindex =choice -1;
+for(int i= deleteindex ; i<playlistCount-1; i++){
+    myPlaylist[i] = myPlaylist[i+1];
+}
+playlistCount--;
+if(activeplaylist == deleteindex){
+    activeplaylist = -1;
+}
+else if(activeplaylist > deleteindex){
+    activeplaylist--;
+}
+cout<<"Playlist deleted sucessfully"<<endl;
+break;
+}
+
 case 0:{
 break;
 }
@@ -392,6 +461,7 @@ else{
 break;
 }
 
+
 case 0:
 break;
 
@@ -472,3 +542,69 @@ break;
 } while (Searchchoice != 0);
 
 }
+
+
+void favoritesOptions(Playlist<Song>& Favorites, Song library[], int SongNum) {
+int choice;
+do {
+cout << "\n===== FAVORITES OPTIONS =====" << endl;
+cout << "1. Add Song to Favorites" << endl;
+cout << "2. Display Favorites" << endl;
+cout << "3. Remove Song from Favorites" << endl;
+cout << "0. Back to Main Menu" << endl;
+cout << "Enter your choice: ";
+cin >> choice;
+switch (choice) {
+
+case 1: {
+int ID;
+cout << "\n===== SONG LIBRARY =====" << endl;
+for (int i = 0; i < SongNum; i++) {
+cout << "ID: " << library[i].ID << endl;
+cout << "Title: " << library[i].title << endl;
+cout << "Artist: " << library[i].artist << endl;
+cout << "-------------------" << endl;
+}
+cout << "Enter the ID of the song you want to favorite: ";
+cin >> ID;
+
+Song* selectedSong = findSongByID(library, SongNum, ID);
+if (selectedSong == nullptr) {
+cout << "Song doesn't exist!" << endl;
+break;
+}
+if (Favorites.containsSong(ID)) {
+cout << "This song is already in Favorites!" << endl;
+break;
+}
+Favorites.addSongBack(selectedSong);
+cout << "Added to Favorites successfully!" << endl;
+break;
+}
+case 2: {
+Favorites.displayPlaylist();
+break;
+}
+case 3: {
+if (Favorites.SongCount() == 0) {
+cout << "Your Favorites list is empty!" << endl;
+break;
+}
+Favorites.displayPlaylist();
+int ID;
+cout << "Enter the ID of the song you want to remove: ";
+cin >> ID;
+
+Favorites.deleteSong(ID);
+break;
+}
+case 0:
+break;
+
+default:
+cout << "Invalid choice!" << endl;
+}
+
+} while (choice != 0);
+}
+

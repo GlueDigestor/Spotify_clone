@@ -234,7 +234,23 @@ return -1;
 return head->song->ID;
 }
 
+bool containsSong(int ID) { // used in fav list
+if (head == nullptr) {
+    return false;
+}
 
+Node<T>* p = head;
+do {
+    if (p->song->ID == ID) {
+    return true;
+}
+
+p = p->next;
+
+} while (p != head);
+
+return false;
+}
 };
 
 
