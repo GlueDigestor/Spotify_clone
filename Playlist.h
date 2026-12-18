@@ -251,6 +251,71 @@ p = p->next;
 
 return false;
 }
+
+double getTotalDuration(){
+if(head == nullptr){
+    return 0;
+}
+double totalduration =0;
+Node<T>* p =head;
+
+do{
+    totalduration +=getSongDuration(p->song->filePath);
+    p=p->next;
+}while(p != head);
+return totalduration;
+}
+
+void removeDuplicates(){
+if(head == nullptr || head == tail){
+    cout<<"No duplicates found"<<endl;
+    return;
+}
+Node<T>* p = head;
+do{
+    Node<T>* q = p->next;
+    while(q != head){
+        if(q->song->ID == p->song->ID){
+            Node<T>* temp = q;
+            q=q->next;
+           if(temp == tail){
+            tail = tail->prev;
+            tail->next = head;
+            head->prev = tail;
+           }
+           else{
+            temp->prev->next = temp->next;
+            temp->next->prev = temp->prev;
+           }
+           delete temp;
+           size--;
+        }
+        else{
+            q=q->next;
+        }
+    }
+
+}while(p != head);
+cout<<"Duplicate songs removed successfully"<<endl;
+
+}
+~Playlist() {
+if (head == nullptr) return;
+
+Node<T>* p = head;
+
+do {
+Node<T>* temp = p;
+p = p->next;
+delete temp;
+} while (p != head);
+
+    head = nullptr;
+    tail = nullptr;
+    current = nullptr;
+    size = 0;
+}
+
 };
 
 

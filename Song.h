@@ -23,5 +23,6 @@ void shutdownAudio();
 void startSong(Song* song , SongStack<Song>& RecentlyPlayed);
 bool hasSongEnded();
 void pauseSong();
+int getSongDuration(string filePath);
 
 #endif // SONG_H_INCLUDED

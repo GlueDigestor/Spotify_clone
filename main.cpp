@@ -10,7 +10,7 @@ using namespace std;
 
 
 void playlistOptions(Playlist<Song> myPlaylist[],int& activeplayist ,int& playlistCount , Song library[], int SongNum);
-void songOptions(Playlist<Song> myPlaylist[],int activeplaylist , SongStack<Song>& RecentlyPlayed);
+void songOptions(Playlist<Song> myPlaylist[],int activeplaylist , SongStack<Song>& RecentlyPlayed , Song library[] , int SongNum);
 void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory);
 void favoritesOptions(Playlist<Song>& Favorites, Song library[], int SongNum);
 
@@ -72,7 +72,7 @@ playlistOptions(myplaylist,activeplaylist,playlistCount, library , SongNum);
 break;
 }
 case 2:{
-songOptions(myplaylist ,activeplaylist ,RecentlyPlayed);
+songOptions(myplaylist ,activeplaylist ,RecentlyPlayed ,library , SongNum);
 break;
 }
 case 3:{
@@ -111,6 +111,8 @@ cout<<"6. Display Library"<<endl;
 cout <<"7. Count Songs"<<endl;
 cout <<"8. Rename playlist"<<endl;
 cout<<"9. Delete playlist"<<endl;
+cout<<"10. Display total playlist duration"<<endl;
+cout<<"11. Remove duplicate songs"<<endl;
 cout << "0. Back to Main Menu\n";
 cout << "======================================\n";
 cout << "Enter choice: ";
@@ -282,18 +284,43 @@ if(deletechoice < 1 || deletechoice > playlistCount){
 cout<<"invalid playlist"<<endl;
 break;
 }
-int deleteindex =choice -1;
-for(int i= deleteindex ; i<playlistCount-1; i++){
-    myPlaylist[i] = myPlaylist[i+1];
-}
-playlistCount--;
+int deleteindex =deletechoice -1;
 if(activeplaylist == deleteindex){
     activeplaylist = -1;
 }
 else if(activeplaylist > deleteindex){
     activeplaylist--;
 }
+
+
+for(int i= deleteindex ; i<playlistCount-1; i++){
+    myPlaylist[i] = myPlaylist[i+1];
+}
+playlistCount--;
+
 cout<<"Playlist deleted sucessfully"<<endl;
+break;
+}
+
+case 10:{
+
+if(activeplaylist == -1){
+  cout<<"Please select a playlist first"<<endl;
+  break;
+}
+int total = myPlaylist[activeplaylist].getTotalDuration();
+int minutes = total/60;
+int seconds = total % 60;
+cout << "Total Duration: ";
+cout << minutes << "m " << seconds << "s" << endl;
+break;
+}
+case 11:{
+if(activeplaylist == -1){
+  cout<<"Please select a playlist first"<<endl;
+  break;
+}
+myPlaylist[activeplaylist].removeDuplicates();
 break;
 }
 
@@ -310,12 +337,7 @@ default:{
 
 
 
-void songOptions(Playlist<Song> myPlaylist[],int activeplaylist ,SongStack<Song>& RecentlyPlayed) {
-
-if (activeplaylist == -1) {
-    cout << "Please select a playlist first" << endl;
-    return;
-}
+void songOptions(Playlist<Song> myPlaylist[],int activeplaylist ,SongStack<Song>& RecentlyPlayed , Song library[] , int SongNum) {
 
 int choice;
 vector<Song*> shuffledSongs;
@@ -330,6 +352,7 @@ cout << "3. Previous Song"<<endl;
 cout<<"4. Pause / Resume"<<endl;
 cout << "5. Shuffle Playlist"<<endl;
 cout << "6. Last Played Song"<<endl;
+cout << "7. Display top 5 songs"<<endl;
 cout << "0. Back to Main Menu"<<endl;
 cout << "==================================\n";
 cout << "Enter choice: "<<endl;
@@ -338,6 +361,10 @@ cin >> choice;
 
 switch (choice) {
 case 1: {
+if (activeplaylist == -1) {
+    cout << "Please select a playlist first" << endl;
+    return;
+}
 shuffleMode = false;
 shuffleIndex = -1;
 shuffledSongs.clear();
@@ -356,6 +383,10 @@ break;
 }
 
 case 2: {
+if (activeplaylist == -1) {
+cout << "Please select a playlist first" << endl;
+return;
+}
 if(shuffleMode){
 shuffleIndex++;
 if(shuffleIndex == shuffledSongs.size()){
@@ -378,6 +409,10 @@ startSong(song, RecentlyPlayed);
 }
 
 case 3: {
+if (activeplaylist == -1) {
+    cout << "Please select a playlist first" << endl;
+    return;
+}
 if (shuffleMode) {
 shuffleIndex--;
 
@@ -402,11 +437,19 @@ break;
 }
 
 case 4: {
+if (activeplaylist == -1) {
+    cout << "Please select a playlist first" << endl;
+    return;
+}
 pauseSong();
 break;
 }
 
 case 5: {
+if (activeplaylist == -1) {
+cout << "Please select a playlist first" << endl;
+return;
+}
 if (myPlaylist[activeplaylist].SongCount() == 0) {
     cout << "Your playlist is empty" << endl;
 break;
@@ -460,7 +503,36 @@ else{
 }
 break;
 }
+case 7: {
 
+Song sortedLibrary[SongNum];
+
+for (int i = 0; i < SongNum; i++) {
+    sortedLibrary[i] = library[i];
+}
+// Selection sort (descending order)
+for (int i = 0; i < SongNum - 1; i++) {
+
+int maxIndex = i;
+for (int j = i + 1; j < SongNum; j++) {
+if (sortedLibrary[j].plays > sortedLibrary[maxIndex].plays) {
+    maxIndex = j;
+}
+}
+
+Song temp = sortedLibrary[i];
+sortedLibrary[i] = sortedLibrary[maxIndex];
+sortedLibrary[maxIndex] = temp;
+}
+
+cout << "\n===== TOP 5 MOST PLAYED SONGS =====" << endl;
+
+for (int i = 0; i < 5; i++) {
+
+cout << i + 1 << ". "<< sortedLibrary[i].title<< " | Plays: " << sortedLibrary[i].plays<< endl;
+}
+    break;
+}
 
 case 0:
 break;

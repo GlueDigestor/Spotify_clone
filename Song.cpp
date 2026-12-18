@@ -124,3 +124,33 @@ else{
 }
 
 }
+
+int getSongDuration(string filePath) {
+
+    ma_decoder decoder;
+
+    ma_result result = ma_decoder_init_file( filePath.c_str(),nullptr,&decoder);
+
+    if (result != MA_SUCCESS) {
+        cout << "Couldn't read audio file: " << filePath << endl;
+        return 0;
+    }
+
+    ma_uint64 totalFrames;
+
+    ma_result lengthResult = ma_decoder_get_length_in_pcm_frames(&decoder,&totalFrames);
+
+    ma_uint32 sampleRate;
+
+    ma_decoder_get_data_format(&decoder,nullptr,nullptr,&sampleRate,nullptr,0);
+
+    int duration = 0;
+
+    if (lengthResult == MA_SUCCESS && sampleRate > 0) {
+        duration = totalFrames / sampleRate;
+    }
+
+    ma_decoder_uninit(&decoder);
+
+    return duration;
+}
