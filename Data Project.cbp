@@ -34,6 +34,8 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="Files.cpp" />
+		<Unit filename="Files.h" />
 		<Unit filename="MP3s/Banana Pancakes.mp3" />
 		<Unit filename="MP3s/Beach House - Chariot.mp3" />
 		<Unit filename="MP3s/Blood Orange - Champagne Coast.mp3" />
@@ -48,11 +50,15 @@
 		<Unit filename="MP3s/The Ronettes - Be My Baby (Official Audio).mp3" />
 		<Unit filename="MP3s/The Rubberband Man.mp3" />
 		<Unit filename="MP3s/Tv Girl - Not Allowed.mp3" />
+		<Unit filename="Playlist.cpp" />
 		<Unit filename="Playlist.h" />
 		<Unit filename="Song.cpp" />
 		<Unit filename="Song.h" />
+		<Unit filename="SongBST.cpp" />
 		<Unit filename="SongBST.h" />
+		<Unit filename="SongStack.cpp" />
 		<Unit filename="SongStack.h" />
+		<Unit filename="SongTree.cpp" />
 		<Unit filename="SongTree.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="miniaudio.c">

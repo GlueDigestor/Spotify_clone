@@ -1,0 +1,95 @@
+#include "SongStack.h"
+
+template<class T>
+StackNode<T>::StackNode(T* s) {
+    song = s;
+    next = nullptr;
+}
+
+template<class T>
+SongStack<T>::SongStack() {
+    top = nullptr;
+}
+
+template<class T>
+void SongStack<T>::push(T* song) {
+
+StackNode<T>* p = new StackNode<T>(song);
+p->next = top;
+top = p;
+}
+
+template<class T>
+void SongStack<T>::pop() {
+if (top == nullptr) {
+    return;
+}
+
+StackNode<T>* p = top;
+top = top->next;
+
+delete p;
+}
+
+template<class T>
+StackNode<T>* SongStack<T>::peek() {
+    return top;
+}
+
+
+template<class T>
+void SongStack<T>::displaySearchHistory() {
+
+if (top == nullptr) {
+    cout << "Search history is empty" << endl;
+    return;
+}
+
+StackNode<T>* p = top;
+
+while (p != nullptr) {
+    cout << p->song->title << endl;
+    p = p->next;
+}
+}
+
+template<class T>
+void SongStack<T>::displayRecentlyPlayed() {
+
+if (top == nullptr) {
+    cout << "No song played yet" << endl;
+    return;
+}
+
+StackNode<T>* p = top;
+
+while (p != nullptr) {
+    cout << p->song->title << endl;
+    p = p->next;
+}
+}
+
+template<class T>
+void SongStack<T>::lastPlayed() {
+
+if (top == nullptr) {
+    cout << "No song played yet" << endl;
+    return;
+}
+
+StackNode<T>* p = top;
+
+cout << "Last played: " << p->song->title;
+}
+
+template<class T>
+SongStack<T>::~SongStack() {
+
+while (top != nullptr) {
+    StackNode<T>* p = top;
+    top = top->next;
+    delete p;
+}
+}
+
+template class SongStack<Song>;

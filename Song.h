@@ -5,6 +5,9 @@
 #include "miniaudio.h"
 using namespace std;
 
+template <class T>
+class SongStack;
+
 struct Song{
 int ID;
 string title;
