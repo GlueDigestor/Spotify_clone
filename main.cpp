@@ -195,7 +195,7 @@ if (myPlaylist[activeplaylist].SongCount() == 0) {
 cout << "Your playlist is empty!\n";
 break;
 }
-
+cout<<"Current Playlist: "<<myPlaylist[activeplaylist].getPlaylistName()<<endl;
 myPlaylist[activeplaylist].displayPlaylist();
 
 cout << "Enter the ID of the song to delete:"<<endl;
@@ -205,6 +205,11 @@ myPlaylist[activeplaylist].deleteSong(ID);
 break;
 }
 case 5:{
+if (activeplaylist == -1) {
+cout << "Please select a playlist first" << endl;
+break;
+}
+
 cout<<"Current playlist: " <<myPlaylist[activeplaylist].getPlaylistName()<<endl;
 myPlaylist[activeplaylist].displayPlaylist();
 break;
@@ -215,6 +220,11 @@ displayLibrary(library , SongNum);
 break;
 }
 case 7:{
+if (activeplaylist == -1) {
+cout << "Please select a playlist first" << endl;
+break;
+}
+
 cout<<myPlaylist[activeplaylist].SongCount();
 break;
 }
@@ -232,6 +242,11 @@ default:{
 
 
 void songOptions(Playlist<Song> myPlaylist[],int activeplaylist ,SongStack<Song>& RecentlyPlayed) {
+
+if (activeplaylist == -1) {
+    cout << "Please select a playlist first" << endl;
+    return;
+}
 
 int choice;
 vector<Song*> shuffledSongs;
@@ -254,8 +269,12 @@ cin >> choice;
 
 switch (choice) {
 case 1: {
+shuffleMode = false;
+shuffleIndex = -1;
+shuffledSongs.clear();
+
     if (myPlaylist[activeplaylist].SongCount() == 0) {
-cout << "Your playlist is empty!\n";
+cout << "Your playlist is empty"<<endl;
     break;
 }
 
@@ -280,7 +299,7 @@ if(shuffleIndex == shuffledSongs.size()){
 Song* song = myPlaylist[activeplaylist].nextSong();
 
 if (song == nullptr) {
-cout << "Your playlist is empty!\n";
+cout << "Your playlist is empty"<<endl;
 break;
 }
 startSong(song, RecentlyPlayed);
@@ -290,6 +309,16 @@ startSong(song, RecentlyPlayed);
 }
 
 case 3: {
+if (shuffleMode) {
+shuffleIndex--;
+
+if (shuffleIndex < 0) {
+shuffleIndex = shuffledSongs.size() - 1;
+}
+
+startSong(shuffledSongs[shuffleIndex], RecentlyPlayed);
+}
+else {
 Song* song = myPlaylist[activeplaylist].previousSong();
 
 if (song == nullptr) {
@@ -298,6 +327,8 @@ break;
 }
 
 startSong(song, RecentlyPlayed);
+}
+
 break;
 }
 

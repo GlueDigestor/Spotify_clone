@@ -46,33 +46,40 @@ Node<T>* p = new Node(Song);
 
 if(head == nullptr){
     head = tail = p;
-    size++;
-    cout<<"Song successfully added"<<endl;
+    head->next =head;
+    head->prev = tail;
 }
  else{
     p->next = head;
+    p->prev = tail;
     head->prev = p;
+    tail->next = p;
     head =p;
-    size++;
+ }
+ size++;
 cout<<"Song successfully added"<<endl;
 
- }
+
 }
 
 void addSongBack(T* song){
 Node<T>* p = new Node(song);
 if(head == nullptr){
     head = tail = p;
-    size++;
-    cout<<"Song successfully added"<<endl;
+ head->next = head;
+ head->prev = tail;
 }
 else{
- tail->next =p;
  p->prev = tail;
+ p->next = head;
+
+ tail->next =p;
+ head->prev =p;
  tail = p;
+}
  size++;
  cout<<"Song successfully added"<<endl;
-}
+
 }
 
 void addSongAt(T* song , int location){
@@ -93,19 +100,13 @@ Node<T>* p = head;
   for(int i =0; i<location-1; i++){
     p=p->next;
   }
-  if(p == tail){
-    addSongBack(song);
-    return;
-  }
-  else{
-    Node<T>* temp= new Node(song);
-    temp->next = p->next;
-    p->next->prev = temp;
-    p->next = temp;
-    temp->prev = p;
-    size++;
-    cout<<"Song successfully added"<<endl;
-  }
+  Node<T>* temp = new Node(song);
+  temp->next = p->next;
+  temp->prev = p;
+  p->next->prev = temp;
+  p->next = temp;
+  size++;
+  cout<<"Song successfully added"<<endl;
 }
 void displayPlaylist(){
 if(head == nullptr){
@@ -113,16 +114,15 @@ if(head == nullptr){
     return;
 }
 Node<T>* p = head;
-while(p != nullptr){
-    cout << "ID: " << p->song->ID << endl;
-    cout << "Title: " << p->song->title << endl;
-    cout << "Artist: " << p->song->artist << endl;
-    cout << "Plays: " << p->song->plays << endl;
-    cout << "-------------------" << endl;
+do{
+cout << "ID: " << p->song->ID << endl;
+cout << "Title: " << p->song->title << endl;
+cout << "Artist: " << p->song->artist << endl;
+cout << "Plays: " << p->song->plays << endl;
+cout << "-------------------" << endl;
 
-    p = p->next;
-
-}
+p = p->next;
+}while(p != head);
 
 }
 int SongCount(){
@@ -136,32 +136,36 @@ if(head == nullptr){
     return;
 }
 Node<T>* p = head;
-while(p != nullptr && p->song->ID != ID){
+do{
+    if(p->song->ID == ID){
+        break;
+    }
     p=p->next;
-}
-if(p == nullptr){
+}while (p!= head);
+
+if(p->song->ID != ID){
     cout<<"Song doesn't exist"<<endl;
     return;
 }
-if(p== head){
-    head=head->next;
-  if(head != nullptr){
-    head->prev = nullptr;
-  }
-  else{
-    tail = nullptr;
-  }
+if(head == tail){
+    head = tail =nullptr;
 }
-else if( p == tail){
+else if(p==head){
+    head = head->next;
+    head->prev = tail;
+    tail->next  = head;
+}
+else if(p == tail){
     tail = tail->prev;
-    tail->next = nullptr;
+    tail->next = head;
+    head->prev = tail;
 }
 else{
-    p->prev->next = p->next;
-    p->next->prev = p->prev;
+    p->prev->next =p->next;
+    p->next->prev =p->prev;
 }
 if(current == p){
-  current = nullptr;
+    current == nullptr;
 }
 delete p;
 size--;
@@ -170,60 +174,64 @@ cout<<"Song deleted successfully"<<endl;
 
 void buildTree(SongTree<T>& tree){
 Node<T>* p = head;
-while( p != nullptr){
-    tree.insert(p->song);
-    p=p->next;
+if(head == nullptr){
+    return;
 }
+do{
+ tree.insert(p->song);
+ p=p->next;
+
+}while (p!=head);
 }
 
 T* setCurrentSong(int ID) {
-    Node<T>* p = head;
+Node<T>* p = head;
 
-    while (p != nullptr) {
-        if (p->song->ID == ID) {
-            current = p;
-            return current->song;
-        }
-        p = p->next;
-    }
+do{
+if(p->song->ID == ID){
+    current = p;
+    return current->song;
+}
 
-    return nullptr;
+}while (p != head);
+
+return nullptr;
 }
 T* nextSong() {
-    if (head == nullptr) {
-        return nullptr;
-    }
+if (head == nullptr) {
+return nullptr;
+}
 
-    if (current == nullptr || current == tail) {
-        current = head;
-    }
-    else {
-        current = current->next;
-    }
+if (current == nullptr) {
+    current = head;
+}
+else {
+current = current->next;
+}
 
-    return current->song;
+return current->song;
 }
 T* previousSong() {
-    if (head == nullptr) {
-        return nullptr;
-    }
+if (head == nullptr) {
+return nullptr;
+}
 
-    if (current == nullptr || current == head) {
-        current = tail;
-    }
-    else {
-        current = current->prev;
-    }
+if (current == nullptr) {
+current = tail;
+}
+else {
+current = current->prev;
+}
 
-    return current->song;
+return current->song;
 }
 
 int getFirstSongID() {
-    if (head == nullptr) {
-        return -1;
-    }
+if (head == nullptr) {
+return -1;
+}
 
-    return head->song->ID;
+return head->song->ID;
 }
 
 
