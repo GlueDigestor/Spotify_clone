@@ -41,26 +41,26 @@ else if(song->title >= p->song->title){
 }
 }
 void insertTitle(T* song){
-insertTitle(TitleRoot , song);
+ insertTitle(TitleRoot , song);
 }
 
 
-void insertArtist(BSTNode<T>*& p , T* song){
+    void insertArtist(BSTNode<T>*& p , T* song){
 
-if(p==nullptr){
-    p= new BSTNode<T>(song);
-    return;
-}
-if(song->artist < p->song->artist){
-    insertArtist(p->left , song);
-}
-else if (song->artist >= p->song->artist){
-    insertArtist(p->right , song);
-}
-}
-void insertArtist(T* song){
-insertArtist(ArtistRoot , song);
-}
+    if(p==nullptr){
+        p= new BSTNode<T>(song);
+        return;
+    }
+    if(song->artist < p->song->artist){
+        insertArtist(p->left , song);
+    }
+    else if (song->artist >= p->song->artist){
+        insertArtist(p->right , song);
+    }
+    }
+    void insertArtist(T* song){
+    insertArtist(ArtistRoot , song);
+    }
 
 void inorderTitle(BSTNode<T>* p){
 if( p == nullptr){
@@ -87,7 +87,7 @@ void inorderArtist(){
 inorderArtist(ArtistRoot);
 }
 
-T* searchTitle(BSTNode<T>* p , string t){
+T* findTitle(BSTNode<T>* p , string t){
 if (p == nullptr) {
     return nullptr;
 }
@@ -97,13 +97,15 @@ if (p->song->title == t) {
 }
 
 if (t < p->song->title) {
-    return searchTitle(p->left, t);
+    return findTitle(p->left, t);
 }
-return searchTitle(p->right, t);
+else{
+return findTitle(p->right, t);
+}
 }
 
-T* searchTitle(string t){
-searchTitle(TitleRoot , t);
+T* findTitle(string t){
+return findTitle(TitleRoot , t);
 }
 
 void searchArtist(BSTNode<T>* p, string a, vector<T*>& songs) {

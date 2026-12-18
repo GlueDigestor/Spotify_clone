@@ -21,7 +21,7 @@ int SongNum = 14;
 Song library[SongNum]={{1 , "No One Noticed" , "The Marias" , 1350017178 ,"MP3s/The Marías - No One Noticed.mp3"},
                 {2 , "The Corner" , "MINOVA" , 429028,"MP3s/The Corner.mp3" },
                 {3 , "For the First Time" , "Mac DeMarco" , 1090642983,"MP3s/For the First Time.mp3"},
-                {4 , "Chamber Of Reflection" , "Mac Demarco" , 1252570875 , "MP3s/Chamber Of Reflection.mp3"},
+                {4 , "Chamber Of Reflection" , "Mac DeMarco" , 1252570875 , "MP3s/Chamber Of Reflection.mp3"},
                 {5 , "Not allowed" , "TV Girl" , 1403815314 , "MP3s/Tv Girl - Not Allowed.mp3"},
                 {6 , "Hotel California" , "Eagles" , 2427794353 , "MP3s/Eagles - Hotel California (Official Audio).mp3"},
                 {7 , "Be My Baby" , "The Ronettes" , 1082410317 , "MP3s/The Ronettes - Be My Baby (Official Audio).mp3"},
@@ -353,20 +353,22 @@ switch (Searchchoice) {
 
 case 1: {
 string title;
-cout<<"Enter song title"<<endl;
+
+cout << "Enter song title: ";
 cin.ignore();
 getline(cin, title);
 
-Song* foundsong = searchtree.searchTitle(title);
+Song* foundsong = searchtree.findTitle(title);
 
-if(foundsong == nullptr){
-    cout<<"Song doesn't exist!"<<endl;
+if (foundsong == nullptr) {
+    cout << "Song doesn't exist!" << endl;
 }
-else{
-    cout<<"Song found: "<<foundsong->title<<" - " <<foundsong->artist<<endl;
-    SearchHistory.push(foundsong);
-}
-break;
+else {
+cout << "Song found: " << foundsong->title<< " - " << foundsong->artist << endl;
+        SearchHistory.push(foundsong);
+    }
+
+    break;
 }
 
 case 2: {
@@ -405,4 +407,6 @@ break;
 
 }
 void libraryOptions(Song library[], int SongNum){
+
+
 }
