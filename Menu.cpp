@@ -11,6 +11,9 @@ int Validate() {
 int choice;
 
 while (!(cin >> choice)) {
+    if (cin.eof()) {
+        return 0;
+    }
     cin.clear();
     cin.ignore(10000, '\n');
     cout << "Invalid input"<<endl;
@@ -68,6 +71,7 @@ if (addAll == "a" || addAll == "A") {
 cout << "All songs added successfully!" << endl;
 }
 
+activeplaylist = playlistCount;
 playlistCount++;
 
 cout << "Playlist created!" << endl;
@@ -171,8 +175,9 @@ break;
 case 6:{
 if (activeplaylist == -1) {
 cout << "Please select a playlist first" << endl;
+break;
 }
-cout<<myPlaylist[activeplaylist].SongCount();
+cout << "Total number of songs: " << myPlaylist[activeplaylist].SongCount() << endl;
 break;
 }
 
@@ -199,7 +204,7 @@ cout<<"Enter the new playlist name: "<<endl;
 cin.ignore();
 getline(cin , newname);
 myPlaylist[renamechoice-1].editPlaylistName(newname);
-cout<<"Playlist renamed sucessfully"<<endl;
+cout<<"Playlist renamed successfully"<<endl;
 
 break;
 }
@@ -236,7 +241,7 @@ for(int i= deleteindex ; i<playlistCount-1; i++){
 }
 playlistCount--;
 
-cout<<"Playlist deleted sucessfully"<<endl;
+cout<<"Playlist deleted successfully"<<endl;
 break;
 }
 
@@ -293,7 +298,7 @@ cout << "3. Previous Song"<<endl;
 cout<<"4. Pause / Resume"<<endl;
 cout << "5. Shuffle Playlist"<<endl;
 cout << "6. Last Played Song"<<endl;
-cout<<"7. Recently Displayed Songs"<<endl;
+cout<<"7. Recently Played Songs"<<endl;
 cout << "0. Back to Main Menu"<<endl;
 cout << "==================================\n";
 cout << "Enter choice: "<<endl;
@@ -304,7 +309,7 @@ switch (choice) {
 case 1: {
 if (activeplaylist == -1) {
     cout << "Please select a playlist first" << endl;
-    return;
+    break;
 }
 shuffleMode = false;
 shuffleIndex = -1;
@@ -324,7 +329,7 @@ break;
 case 2: {
 if (activeplaylist == -1) {
 cout << "Please select a playlist first" << endl;
-return;
+break;
 }
 if(shuffleMode){
 shuffleIndex++;
@@ -350,7 +355,7 @@ startSong(song, RecentlyPlayed);
 case 3: {
 if (activeplaylist == -1) {
     cout << "Please select a playlist first" << endl;
-    return;
+    break;
 }
 if (shuffleMode) {
 shuffleIndex--;
@@ -378,7 +383,7 @@ break;
 case 4: {
 if (activeplaylist == -1) {
     cout << "Please select a playlist first" << endl;
-    return;
+    break;
 }
 pauseSong();
 break;
@@ -387,7 +392,7 @@ break;
 case 5: {
 if (activeplaylist == -1) {
 cout << "Please select a playlist first" << endl;
-return;
+break;
 }
 if (myPlaylist[activeplaylist].SongCount() == 0) {
     cout << "Your playlist is empty" << endl;
@@ -537,7 +542,7 @@ cout << "2. Display Favorites" << endl;
 cout << "3. Remove Song from Favorites" << endl;
 cout << "0. Back to Main Menu" << endl;
 cout << "Enter your choice: ";
-cin >> choice;
+choice = Validate();
 switch (choice) {
 
 case 1: {
@@ -627,6 +632,7 @@ sortedLibrary[i] = library[i];
 }
 sortLeastToMost(sortedLibrary , SongNum);
 displayLibrary(sortedLibrary , SongNum);
+break;
 }
 case 0:{
 break;

@@ -16,6 +16,7 @@ int activeplaylist = -1;
 int SongNum = 14;
 Song library[SongNum];
 if (!loadSongs(library, SongNum)) {
+    cout << "Failed to load Songs.txt. Make sure the file exists next to the program." << endl;
     return 1;
 }
 

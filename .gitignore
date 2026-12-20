@@ -1,0 +1,28 @@
+# ===== Build output =====
+bin/
+obj/
+*.exe
+*.o
+*.obj
+*.out
+*.a
+
+# ===== CodeBlocks =====
+*.depend
+*.layout
+*.cbCache
+*.cbp.bak
+
+# ===== Visual Studio =====
+.vs/
+*.vcxproj.user
+
+# ===== Editor / temp files =====
+*.swp
+*~
+*.tmp
+
+# ===== OS files =====
+Thumbs.db
+Desktop.ini
+.DS_Store
