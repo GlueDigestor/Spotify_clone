@@ -286,36 +286,36 @@ return totalDuration;
 }
 
 template<class T>
-void Playlist<T>::removeDuplicates() {
-    if (head == nullptr || head == tail) {
-        cout << "No duplicates found" << endl;
-        return;
-    }
+bool Playlist<T>::removeDuplicates() {
+bool removed = false;
+if (head == nullptr || head == tail) {
+    return false;
+}
 
 Node<T>* p = head;
 
 do {
     Node<T>* q = p->next;
 
-    while (q != head) {
-        if (q->song->ID == p->song->ID) {
-            Node<T>* temp = q;
-            q = q->next;
+while (q != head) {
+    if (q->song->ID == p->song->ID) {
+        Node<T>* temp = q;
+        q = q->next;
 
-            if (temp == tail) {
-                tail = tail->prev;
-                tail->next = head;
-                head->prev = tail;
-                }
-                else {
-                    temp->prev->next = temp->next;
-                    temp->next->prev = temp->prev;
-                }
+        if (temp == tail) {
+            tail = tail->prev;
+            tail->next = head;
+            head->prev = tail;
+            }
+            else {
+                temp->prev->next = temp->next;
+                temp->next->prev = temp->prev;
+            }
 
                 if (current == temp) {
                     current = nullptr;
                 }
-
+                removed = true;
                 delete temp;
                 size--;
             }
@@ -327,8 +327,7 @@ do {
         p = p->next;
 
     } while (p != head);
-
-    cout << "Duplicate songs removed successfully" << endl;
+return removed;
 }
 
 template<class T>
@@ -363,5 +362,6 @@ tail = nullptr;
 current = nullptr;
 size = 0;
 }
+
 
 template class Playlist<Song>;

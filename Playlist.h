@@ -47,8 +47,7 @@ int getFirstSongID();
 void getSongIDs(vector<int>& IDs);
 bool containsSong(int ID);
 double getTotalDuration();
-void removeDuplicates();
-
+bool removeDuplicates();
 ~Playlist();
 };
 

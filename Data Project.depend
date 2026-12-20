@@ -10,7 +10,7 @@
 	"SongStack.h"
 	"miniaudio.h"
 
-1797623328 source:d:\g\c++\data project\main.cpp
+1797771073 source:d:\g\c++\data project\main.cpp
 	<iostream>
 	"Song.h"
 	"Playlist.h"
@@ -19,8 +19,9 @@
 	"SongStack.h"
 	"miniaudio.h"
 	"Files.h"
+	"Menu.h"
 
-1797620016 d:\g\c++\data project\playlist.h
+1797786547 d:\g\c++\data project\playlist.h
 	<vector>
 	<iostream>
 	"Song.h"
@@ -37,7 +38,7 @@
 	<string>
 	<vector>
 
-1797617528 d:\g\c++\data project\songstack.h
+1797773749 d:\g\c++\data project\songstack.h
 	<iostream>
 	"Song.h"
 
@@ -146,7 +147,7 @@
 	<stdio.h>
 	<wchar.h>
 
-1797620171 source:d:\g\c++\data project\playlist.cpp
+1797786547 source:d:\g\c++\data project\playlist.cpp
 	"Playlist.h"
 
 1797616759 source:d:\g\c++\data project\songtree.cpp
@@ -155,14 +156,14 @@
 1797617314 source:d:\g\c++\data project\songbst.cpp
 	"SongBST.h"
 
-1797617528 source:d:\g\c++\data project\songstack.cpp
+1797774008 source:d:\g\c++\data project\songstack.cpp
 	"SongStack.h"
 
-1797620822 d:\g\c++\data project\files.h
+1797786547 d:\g\c++\data project\files.h
 	"Song.h"
 	"Playlist.h"
 
-1797621381 source:d:\g\c++\data project\files.cpp
+1797786547 source:d:\g\c++\data project\files.cpp
 	"Files.h"
 	<fstream>
 	<sstream>
@@ -170,13 +171,13 @@
 	<filesystem>
 	<vector>
 
-1797623328 source:d:\g\c++\data project\menu.cpp
+1797778292 source:d:\g\c++\data project\menu.cpp
 	<iostream>
 	<vector>
 	"Menu.h"
 	"SongTree.h"
 
-1797622955 d:\g\c++\data project\menu.h
+1797770624 d:\g\c++\data project\menu.h
 	"Playlist.h"
 	"SongStack.h"
 	"SongBST.h"

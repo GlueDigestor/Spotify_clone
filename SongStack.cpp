@@ -4,6 +4,7 @@ template<class T>
 StackNode<T>::StackNode(T* s) {
     song = s;
     next = nullptr;
+    searched = "";
 }
 
 template<class T>
@@ -17,6 +18,13 @@ void SongStack<T>::push(T* song) {
 StackNode<T>* p = new StackNode<T>(song);
 p->next = top;
 top = p;
+}
+template <class T>
+void SongStack<T>::push(string s){
+StackNode<T>* p = new StackNode<T>(nullptr);
+p->searched = s;
+p->next = top;
+top=p;
 }
 
 template<class T>
@@ -48,7 +56,7 @@ if (top == nullptr) {
 StackNode<T>* p = top;
 
 while (p != nullptr) {
-    cout << p->song->title << endl;
+    cout << p->searched << endl;
     p = p->next;
 }
 }
@@ -64,7 +72,7 @@ if (top == nullptr) {
 StackNode<T>* p = top;
 
 while (p != nullptr) {
-    cout << p->song->title << endl;
+    cout << p->song->title <<" by " << p->song->artist<< endl;
     p = p->next;
 }
 }

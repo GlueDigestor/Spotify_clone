@@ -8,6 +8,7 @@ template<class T>
 struct StackNode {
 T* song;
 StackNode<T>* next;
+string searched;
 StackNode(T* s);
 };
 
@@ -18,6 +19,7 @@ StackNode<T>* top;
 public:
 SongStack();
 void push(T* song);
+void push(string s);
 void pop();
 StackNode<T>* peek();
 void displaySearchHistory();

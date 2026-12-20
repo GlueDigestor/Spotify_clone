@@ -50,6 +50,8 @@
 		<Unit filename="MP3s/The Ronettes - Be My Baby (Official Audio).mp3" />
 		<Unit filename="MP3s/The Rubberband Man.mp3" />
 		<Unit filename="MP3s/Tv Girl - Not Allowed.mp3" />
+		<Unit filename="Menu.cpp" />
+		<Unit filename="Menu.h" />
 		<Unit filename="Playlist.cpp" />
 		<Unit filename="Playlist.h" />
 		<Unit filename="Song.cpp" />

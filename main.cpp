@@ -6,14 +6,9 @@
 #include "SongStack.h"
 #include "miniaudio.h"
 #include "Files.h"
+#include "Menu.h"
 
 using namespace std;
-
-
-void playlistOptions(Playlist<Song> myPlaylist[],int& activeplayist ,int& playlistCount , Song library[], int SongNum);
-void songOptions(Playlist<Song> myPlaylist[],int activeplaylist , SongStack<Song>& RecentlyPlayed , Song library[] , int SongNum);
-void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory);
-void favoritesOptions(Playlist<Song>& Favorites, Song library[], int SongNum);
 
 int main()
 {
@@ -55,6 +50,7 @@ cout << "1. Playlist Options" << endl;
 cout << "2. Song Options" << endl;
 cout << "3. Search Options" << endl;
 cout << "4. Favorites Options"<<endl;
+cout << "5. Library Options"<<endl;
 cout << "0. Exit" << endl;
 
 cout << "Enter your choice: ";
@@ -75,6 +71,10 @@ break;
 }
 case 4:{
 favoritesOptions(Favorites , library , SongNum);
+break;
+}
+case 5:{
+libraryOptions(library , SongNum);
 break;
 }
 case 0:
