@@ -1,94 +1,84 @@
 #include <iostream>
-#include "Song.h"
-#include "Playlist.h"
-#include "SongTree.h"
-#include "SongBST.h"
-#include "SongStack.h"
-#include "miniaudio.h"
-#include "Files.h"
+#include <string>
+#include <objbase.h>
+#include "PlayerEngine.h"
+#include "GuiApp.h"
 #include "Menu.h"
 
 using namespace std;
 
-int main()
-{
-int activeplaylist = -1;
-int SongNum = 14;
-Song library[SongNum];
-if (!loadSongs(library, SongNum)) {
-    cout << "Failed to load Songs.txt. Make sure the file exists next to the program." << endl;
-    return 1;
+static void runConsoleApp(PlayerEngine& engine) {
+    string username;
+    cout << "=================== MP3 PLAYER ===================" << endl;
+    cout << "Enter your username: ";
+    getline(cin, username);
+    cout << endl;
+    cout << engine.login(username).message << endl;
+
+    int choice;
+    cout << endl;
+    do {
+        cout << "1. Playlist Options" << endl;
+        cout << "2. Song Options" << endl;
+        cout << "3. Search Options" << endl;
+        cout << "4. Favorites Options" << endl;
+        cout << "5. Library Options" << endl;
+        cout << "0. Exit" << endl;
+
+        cout << "Enter your choice: ";
+        choice = Validate();
+
+        switch (choice) {
+            case 1:
+                playlistOptions(engine.myplaylist, engine.activeplaylist, engine.playlistCount, engine.library, PlayerEngine::SONG_NUM);
+                break;
+            case 2:
+                songOptions(engine.myplaylist, engine.activeplaylist, engine.recentlyPlayed, engine.library, PlayerEngine::SONG_NUM);
+                break;
+            case 3:
+                searchOptions(engine.searchtree, engine.searchHistory);
+                break;
+            case 4:
+                favoritesOptions(engine.favorites, engine.library, PlayerEngine::SONG_NUM);
+                break;
+            case 5:
+                libraryOptions(engine.library, PlayerEngine::SONG_NUM);
+                break;
+            case 0:
+                cout << "Goodbye!" << endl;
+                break;
+            default:
+                cout << "Invalid choice!" << endl;
+        }
+    } while (choice != 0);
+
+    engine.saveAll();
 }
 
-Playlist<Song> myplaylist[10];
-int playlistCount = 0;
-Playlist<Song> Favorites;
-SongBST<Song> searchtree;
-SongStack<Song> SearchHistory;
-SongStack<Song> RecentlyPlayed;
+int main(int argc, char* argv[]) {
+    // WebView2 requires STA (COINIT_APARTMENTTHREADED); initialize it before miniaudio's COM init.
+    CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 
-for(int i=0; i<SongNum; i++){
-    searchtree.insertTitle(&library[i]);
-    searchtree.insertArtist(&library[i]);
-}
-initializeAudio();
-string username;
-cout<<"=================== MP3 PLAYER ==================="<<endl;
-cout<<"Enter your username: ";
-getline(cin ,username);
-cout<<endl;
-cout<<"Welcome,"<<username<<"!"<<endl;
-if (loadUserData(username, myplaylist, playlistCount, Favorites, library, SongNum)) {
-cout << "Your saved data has been loaded!" << endl;
-}
-else {
-cout << "Welcome! Starting a new profile." << endl;
-}
-int choice;
-cout<<endl;
-do {
-cout << "1. Playlist Options" << endl;
-cout << "2. Song Options" << endl;
-cout << "3. Search Options" << endl;
-cout << "4. Favorites Options"<<endl;
-cout << "5. Library Options"<<endl;
-cout << "0. Exit" << endl;
+    PlayerEngine engine;
+    if (!engine.songsLoaded) {
+        cout << "Failed to load Songs.txt. Make sure the file exists next to the program." << endl;
+        return 1;
+    }
 
-cout << "Enter your choice: ";
-choice = Validate();
+    if (argc > 1 && string(argv[1]) == "--console") {
+        runConsoleApp(engine);
+        return 0;
+    }
+    if (argc > 1 && string(argv[1]) == "--gui") {
+        return runGuiApp(engine);
+    }
 
-switch (choice) {
-case 1:{
-playlistOptions(myplaylist,activeplaylist,playlistCount, library , SongNum);
-break;
-}
-case 2:{
-songOptions(myplaylist ,activeplaylist ,RecentlyPlayed ,library , SongNum);
-break;
-}
-case 3:{
-searchOptions(searchtree , SearchHistory);
-break;
-}
-case 4:{
-favoritesOptions(Favorites , library , SongNum);
-break;
-}
-case 5:{
-libraryOptions(library , SongNum);
-break;
-}
-case 0:
-cout << "Goodbye!" << endl;
-break;
-default:
-cout << "Invalid choice!" << endl;
-}
-
-} while (choice != 0);
-
-saveUserData(username, myplaylist, playlistCount, Favorites);
-saveSongs(library, SongNum);
-shutdownAudio();
-return 0;
+    cout << "1. Launch GUI (WebView)\n2. Console Mode\nChoose mode: ";
+    int mode = Validate();
+    if (mode == 2) {
+        cin.ignore(10000, '\n');
+        runConsoleApp(engine);
+        return 0;
+    }
+    return runGuiApp(engine);
 }

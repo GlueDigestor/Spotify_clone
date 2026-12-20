@@ -1,5 +1,7 @@
 
 #include "SongBST.h"
+#include <algorithm>
+#include <cctype>
 
 template<class T>
 BSTNode<T>::BSTNode(T* s) {
@@ -142,6 +144,27 @@ vector<T*> songs;
 searchArtist(ArtistRoot, a, songs);
 
 return songs;
+}
+
+template<class T>
+vector<T*> SongBST<T>::findMatches(string query, bool byArtist) {
+    auto toLower = [](string s) {
+        transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
+        return s;
+    };
+    string needle = toLower(query);
+    vector<T*> matches;
+    auto collect = [&](auto& self, BSTNode<T>* p) -> void {
+        if (p == nullptr) return;
+        self(self, p->left);
+        string hay = toLower(byArtist ? p->song->artist : p->song->title);
+        if (needle.empty() || hay.find(needle) != string::npos) {
+            matches.push_back(p->song);
+        }
+        self(self, p->right);
+    };
+    collect(collect, byArtist ? ArtistRoot : TitleRoot);
+    return matches;
 }
 
 template<class T>

@@ -91,6 +91,28 @@ cout << "Last played: " << p->song->title;
 }
 
 template<class T>
+vector<T*> SongStack<T>::toSongVector() {
+    vector<T*> items;
+    StackNode<T>* p = top;
+    while (p != nullptr) {
+        if (p->song != nullptr) items.push_back(p->song);
+        p = p->next;
+    }
+    return items;
+}
+
+template<class T>
+vector<string> SongStack<T>::toStringVector() {
+    vector<string> items;
+    StackNode<T>* p = top;
+    while (p != nullptr) {
+        if (!p->searched.empty()) items.push_back(p->searched);
+        p = p->next;
+    }
+    return items;
+}
+
+template<class T>
 SongStack<T>::~SongStack() {
 
 while (top != nullptr) {

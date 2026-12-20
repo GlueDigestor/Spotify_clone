@@ -1,6 +1,7 @@
 #ifndef SONGSTACK_H_INCLUDED
 #define SONGSTACK_H_INCLUDED
 #include <iostream>
+#include <vector>
 #include "Song.h"
 using namespace std;
 
@@ -25,6 +26,8 @@ StackNode<T>* peek();
 void displaySearchHistory();
 void displayRecentlyPlayed();
 void lastPlayed();
+vector<T*> toSongVector();
+vector<string> toStringVector();
 ~SongStack();
 };
 

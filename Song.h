@@ -27,5 +27,9 @@ void startSong(Song* song , SongStack<Song>& RecentlyPlayed);
 bool hasSongEnded();
 void pauseSong();
 int getSongDuration(string filePath);
+bool isAudioLoaded();
+bool isAudioPaused();
+void setAudioVolume(float volume);
+void getAudioTimes(float& cursorSec, float& lengthSec);
 
 #endif // SONG_H_INCLUDED

@@ -43,6 +43,8 @@ T* findTitle(string t);
 void searchArtist(BSTNode<T>* p, string a, vector<T*>& songs);
 vector<T*> searchArtist(string a);
 
+vector<T*> findMatches(string query, bool byArtist);
+
 ~SongBST();
 };
 

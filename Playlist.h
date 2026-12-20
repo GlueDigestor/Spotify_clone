@@ -48,6 +48,8 @@ void getSongIDs(vector<int>& IDs);
 bool containsSong(int ID);
 double getTotalDuration();
 bool removeDuplicates();
+vector<T*> getSongs();
+void clear();
 ~Playlist();
 };
 

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooked by EUI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.59 14.42a.62.62 0 0 1-.86.2c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.22c3.82-.87 7.1-.5 9.74 1.12a.62.62 0 0 1 .2.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.23 1.33a.78.78 0 0 1 .26 1.07zm.11-2.83C14.7 9 9.38 8.82 6.3 9.76a.94.94 0 1 1-.54-1.8c3.54-1.07 9.41-.87 13.12 1.33a.94.94 0 0 1-.96 1.58z"/>
+          </svg>
+          <span>Cooked by EUI</span>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-btn active" data-tab="library">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-btn" data-tab="search">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 1 0 1.414-1.414l-4.344-4.344a9.157 9.157 0 0 0 2.077-5.816c0-5.14-4.226-9.28-9.407-9.28zm-7.407 9.279c0-4.006 3.302-7.28 7.407-7.28s7.407 3.274 7.407 7.28-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.28z"/></svg>
+            <span>Search</span>
+          </button>
+          <button class="nav-btn" data-tab="favorites">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>Liked Songs</span>
+          </button>
+          <button class="nav-btn" data-tab="activity">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z"/></svg>
+            <span>Activity &amp; Sort</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-box sidebar-grow">
+        <div class="library-head">
+          <button class="nav-btn nav-btn-inline" data-tab="playlist">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM15.5 2.134A1 1 0 0 0 14 3v18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6.464a1 1 0 0 0-.5-.866l-6-3.464zM9 2a1 1 0 0 0-1 1v18a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1z"/></svg>
+            <span>Your Playlists</span>
+          </button>
+          <span class="badge" id="playlistsCountBadge">0</span>
+        </div>
+
+        <div class="sidebar-create">
+          <input id="newPlaylistInput" type="text" placeholder="New playlist..." />
+          <button class="btn btn-chip btn-green" id="quickCreateBtn">+</button>
+        </div>
+
+        <div class="sidebar-playlists" id="sidebarPlaylists"></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title" id="topbarContext">Song Library</div>
+        <div class="user-pill">
+          <div class="avatar" id="userAvatar">G</div>
+          <input id="usernameInput" type="text" placeholder="Username..." />
+          <button class="user-go-btn" id="loginBtn" title="Sign in">→</button>
+        </div>
+      </header>
+
+      <!-- Library Tab -->
+      <section class="tab active" id="tab-library">
+        <div class="hero hero-green">
+          <div class="cover-art cover-lg cover-mosaic" id="libraryHeroCover"></div>
+          <div class="hero-meta">
+            <span class="hero-kicker">Song library</span>
+            <h1>Latest Hits</h1>
+            <p class="hero-sub">Loaded from Songs.txt &bull; <span id="libraryCountText">14</span> MP3 tracks</p>
+          </div>
+        </div>
+        <div class="action-strip">
+          <button class="play-fab" id="playFirstLibraryBtn" title="Play first song">▶</button>
+          <span class="strip-hint">Click any track to play real MP3 audio, favorite, or add to your active playlist</span>
+        </div>
+        <div class="tracks-container" id="libraryList"></div>
+      </section>
+
+      <!-- Playlist Tab -->
+      <section class="tab" id="tab-playlist">
+        <div class="hero hero-purple">
+          <div class="cover-art cover-lg cover-playlist" id="playlistHeroCover">♫</div>
+          <div class="hero-meta">
+            <span class="hero-kicker">Playlist</span>
+            <h1 id="playlistTitle">No Playlist Selected</h1>
+            <p class="hero-sub">
+              Circular Doubly Linked List &bull;
+              <span id="playlistCountText">0</span> songs &bull;
+              <span id="playlistDurationText">0m 0s</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="action-strip wrap">
+          <button class="play-fab" id="playFirstPlaylistBtn" title="Play playlist">▶</button>
+
+          <div class="inline-form">
+            <input id="playlistNameInput" type="text" placeholder="Create or rename..." />
+            <button class="btn btn-green" id="createPlaylistBtn">Create</button>
+            <button class="btn btn-chip" id="createAllBtn">Create + Add All</button>
+            <button class="btn btn-chip" id="renamePlaylistBtn">Rename</button>
+            <button class="btn btn-chip btn-danger" id="deletePlaylistBtn">Delete</button>
+          </div>
+
+          <div class="shuffle-group">
+            <span class="toolbar-label">Shuffle (Tree):</span>
+            <button class="btn btn-chip" data-shuffle="preorder">Preorder</button>
+            <button class="btn btn-chip" data-shuffle="inorder">Inorder</button>
+            <button class="btn btn-chip" data-shuffle="postorder">Postorder</button>
+            <button class="btn btn-chip btn-ghost" id="removeDupBtn">Remove Duplicates</button>
+            <button class="btn btn-chip btn-ghost" id="resetOrderBtn">Reset View</button>
+          </div>
+        </div>
+
+        <div class="tracks-container" id="playlistList"></div>
+      </section>
+
+      <!-- Favorites Tab -->
+      <section class="tab" id="tab-favorites">
+        <div class="hero hero-rose">
+          <div class="cover-art cover-lg cover-fav">♥</div>
+          <div class="hero-meta">
+            <span class="hero-kicker">Playlist</span>
+            <h1>Liked Songs</h1>
+            <p class="hero-sub">Saved to your profile &bull; <span id="favCountText">0</span> songs</p>
+          </div>
+        </div>
+        <div class="action-strip">
+          <button class="play-fab" id="playFirstFavBtn" title="Play favorites">▶</button>
+          <span class="strip-hint">Songs you marked with ♥</span>
+        </div>
+        <div class="tracks-container" id="favoritesList"></div>
+      </section>
+
+      <!-- Search Tab -->
+      <section class="tab" id="tab-search">
+        <div class="search-header">
+          <h1>Search</h1>
+          <div class="search-bar">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 1 0 1.414-1.414l-4.344-4.344a9.157 9.157 0 0 0 2.077-5.816c0-5.14-4.226-9.28-9.407-9.28zm-7.407 9.279c0-4.006 3.302-7.28 7.407-7.28s7.407 3.274 7.407 7.28-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.28z"/></svg>
+            <input id="searchInput" type="text" placeholder="What do you want to listen to?" />
+            <select id="searchMode">
+              <option value="title">Title (BST)</option>
+              <option value="artist">Artist (BST)</option>
+            </select>
+            <button class="btn btn-green" id="searchBtn">Search</button>
+          </div>
+        </div>
+        <div class="tracks-container" id="searchResults"></div>
+      </section>
+
+      <!-- Activity & Sort Tab -->
+      <section class="tab" id="tab-activity">
+        <div class="hero hero-slate">
+          <div class="cover-art cover-lg cover-activity">◈</div>
+          <div class="hero-meta">
+            <span class="hero-kicker">Insights</span>
+            <h1>Activity &amp; Sorting</h1>
+            <p class="hero-sub">Stacks for history &amp; Insertion Sort by play count</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel-card">
+            <h3>Recently Played (Stack)</h3>
+            <div id="recentList"></div>
+          </div>
+          <div class="panel-card">
+            <h3>Search History (Stack)</h3>
+            <div id="historyList"></div>
+          </div>
+        </div>
+
+        <div class="panel-card mt-16">
+          <div class="card-head">
+            <h3 id="sortTitle">Top Songs by Plays (Most to Least)</h3>
+            <div class="inline-form">
+              <button class="btn btn-chip" data-sort="desc">Most Played</button>
+              <button class="btn btn-chip" data-sort="asc">Least Played</button>
+            </div>
+          </div>
+          <div id="sortedList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Spotify Player Bar -->
+    <footer class="player-bar">
+      <div class="np-left">
+        <div class="cover-art cover-md" id="npCover">♪</div>
+        <div class="np-info">
+          <div class="np-title" id="nowPlayingTitle">Nothing playing</div>
+          <div class="np-artist" id="nowPlayingArtist">Pick a song to play</div>
+        </div>
+      </div>
+
+      <div class="np-center">
+        <div class="controls">
+          <button class="icon-btn" id="barShuffleBtn" title="Shuffle active playlist">⇄</button>
+          <button class="icon-btn" id="barPrevBtn" title="Previous">⏮</button>
+          <button class="play-circle" id="barPlayBtn" title="Play / Pause">▶</button>
+          <button class="icon-btn" id="barNextBtn" title="Next">⏭</button>
+        </div>
+        <div class="progress-row">
+          <span class="time" id="elapsedTime">0:00</span>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="time" id="totalTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="np-right">
+        <span class="vol-icon">🔊</span>
+        <input id="volumeSlider" type="range" class="vol-slider" min="0" max="100" value="80" />
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 bin/
 obj/
 *.exe
+!Cooked by EUI.exe
 *.o
 *.obj
 *.out

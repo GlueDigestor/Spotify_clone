@@ -343,24 +343,35 @@ IDs.push_back(p->song->ID);
 }
 
 template<class T>
-Playlist<T>::~Playlist() {
-if (head == nullptr) {
-return;
+vector<T*> Playlist<T>::getSongs() {
+    vector<T*> songs;
+    if (head == nullptr) return songs;
+    Node<T>* p = head;
+    do {
+        songs.push_back(p->song);
+        p = p->next;
+    } while (p != head);
+    return songs;
 }
 
-Node<T>* p = head;
+template<class T>
+void Playlist<T>::clear() {
+    if (head == nullptr) return;
+    Node<T>* p = head;
+    do {
+        Node<T>* temp = p;
+        p = p->next;
+        delete temp;
+    } while (p != head);
+    head = nullptr;
+    tail = nullptr;
+    current = nullptr;
+    size = 0;
+}
 
-do {
-Node<T>* temp = p;
-p = p->next;
-delete temp;
-
-} while (p != head);
-
-head = nullptr;
-tail = nullptr;
-current = nullptr;
-size = 0;
+template<class T>
+Playlist<T>::~Playlist() {
+    clear();
 }
 
 

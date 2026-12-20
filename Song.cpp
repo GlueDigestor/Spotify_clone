@@ -154,3 +154,23 @@ int getSongDuration(string filePath) {
 
     return duration;
 }
+
+bool isAudioLoaded() {
+    return soundLoaded;
+}
+
+bool isAudioPaused() {
+    return soundPaused;
+}
+
+void setAudioVolume(float volume) {
+    ma_engine_set_volume(&engine, volume);
+}
+
+void getAudioTimes(float& cursorSec, float& lengthSec) {
+    cursorSec = 0.0f;
+    lengthSec = 0.0f;
+    if (!soundLoaded) return;
+    ma_sound_get_cursor_in_seconds(&currentSound, &cursorSec);
+    ma_sound_get_length_in_seconds(&currentSound, &lengthSec);
+}
