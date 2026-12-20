@@ -34,7 +34,7 @@ initializeAudio();
 string username;
 cout<<"=================== MP3 PLAYER ==================="<<endl;
 cout<<"Enter your username: ";
-getline(cin,username);
+getline(cin ,username);
 cout<<endl;
 cout<<"Welcome,"<<username<<"!"<<endl;
 if (loadUserData(username, myplaylist, playlistCount, Favorites, library, SongNum)) {
@@ -44,7 +44,7 @@ else {
 cout << "Welcome! Starting a new profile." << endl;
 }
 int choice;
-
+cout<<endl;
 do {
 cout << "1. Playlist Options" << endl;
 cout << "2. Song Options" << endl;
@@ -54,7 +54,7 @@ cout << "5. Library Options"<<endl;
 cout << "0. Exit" << endl;
 
 cout << "Enter your choice: ";
-cin >> choice;
+choice = Validate();
 
 switch (choice) {
 case 1:{

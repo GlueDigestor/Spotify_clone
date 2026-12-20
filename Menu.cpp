@@ -7,6 +7,20 @@
 
 using namespace std;
 
+int Validate() {
+int choice;
+
+while (!(cin >> choice)) {
+    cin.clear();
+    cin.ignore(10000, '\n');
+    cout << "Invalid input"<<endl;
+    cout<<"Enter your choice"<<endl;
+}
+
+return choice;
+}
+
+
 void playlistOptions(Playlist<Song> myPlaylist[],int& activeplaylist,int& playlistCount, Song library[], int SongNum){
 int choice;
 do{
@@ -24,7 +38,7 @@ cout<<"10. Remove duplicate songs"<<endl;
 cout << "0. Back to Main Menu\n";
 cout << "======================================\n";
 cout << "Enter choice: ";
-cin >> choice;
+choice = Validate();
 
 switch (choice) {
 case 1: {
@@ -72,7 +86,7 @@ cout << i + 1 << ". "<< myPlaylist[i].getPlaylistName() << endl;
 
 int playlistchoice;
 cout << "Choose a playlist: ";
-cin >> playlistchoice;
+playlistchoice = Validate();
 
 if (playlistchoice < 1 || playlistchoice > playlistCount) {
 cout << "Invalid choice!" << endl;
@@ -96,7 +110,7 @@ cout<<"Latest hits:"<<endl;
 displayLibrary(library, SongNum);
 
 cout << "Enter Song ID: ";
-cin >> ID;
+ID = Validate();
 
 Song* selectedSong = findSongByID(library, SongNum, ID);
 
@@ -110,7 +124,7 @@ else if(myPlaylist[activeplaylist].SongCount()!= 0){
  myPlaylist[activeplaylist].displayPlaylist();
  int pos;
 cout<<"Which position do you want to put the song at"<<endl;
-cin>>pos;
+pos = Validate();
 myPlaylist[activeplaylist].addSongAt(selectedSong , pos-1);
 }
 
@@ -138,7 +152,7 @@ cout<<"Current Playlist: "<<myPlaylist[activeplaylist].getPlaylistName()<<endl;
 myPlaylist[activeplaylist].displayPlaylist();
 
 cout << "Enter the ID of the song to delete:"<<endl;
-cin >> ID;
+ID = Validate();
 
 myPlaylist[activeplaylist].deleteSong(ID);
 break;
@@ -174,7 +188,7 @@ for(int i =0; i< playlistCount; i++){
 }
 int renamechoice;
 cout<<"Select the playlist you want to rename"<<endl;
-cin>> renamechoice;
+renamechoice = Validate();
 
 if(renamechoice < 1 || renamechoice > playlistCount){
     cout<<"invalid playlist"<<endl;
@@ -202,7 +216,7 @@ for(int i =0; i< playlistCount; i++){
 }
 cout<<"Select the playlist you want to delete"<<endl;
 int deletechoice;
-cin>>deletechoice;
+deletechoice = Validate();
 
 if(deletechoice < 1 || deletechoice > playlistCount){
 cout<<"invalid playlist"<<endl;
@@ -284,7 +298,7 @@ cout << "0. Back to Main Menu"<<endl;
 cout << "==================================\n";
 cout << "Enter choice: "<<endl;
 
-cin >> choice;
+choice = Validate();
 
 switch (choice) {
 case 1: {
@@ -388,7 +402,7 @@ cout<<"1. preorder"<<endl;
 cout<<"2. inorder"<<endl;
 cout<<"3. postorder"<<endl;
 int shuffleChoice;
-cin>> shuffleChoice;
+shuffleChoice = Validate();
 
 switch(shuffleChoice){
 case 1:{
@@ -444,75 +458,75 @@ cout << "Invalid choice!\n";
 } while (choice != 0);
 }
 
-    void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory){
-    int Searchchoice;
-    do{
-    cout << "\n===== SEARCH OPTIONS =====" << endl;
-    cout << "1. Search by Title" << endl;
-    cout << "2. Search by Artist" << endl;
-    cout << "3. Display Search History" << endl;
-    cout << "0. Back to Main Menu" << endl;
+void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory){
+int Searchchoice;
+do{
+cout << "\n===== SEARCH OPTIONS =====" << endl;
+cout << "1. Search by Title" << endl;
+cout << "2. Search by Artist" << endl;
+cout << "3. Display Search History" << endl;
+cout << "0. Back to Main Menu" << endl;
 
-    cout << "Enter your choice: ";
+cout << "Enter your choice: ";
 
-    cin >> Searchchoice;
-    switch (Searchchoice) {
+Searchchoice = Validate();
+switch (Searchchoice) {
 
-    case 1: {
-    string title;
+case 1: {
+string title;
 
-    cout << "Enter song title: ";
-    cin.ignore();
-    getline(cin, title);
+cout << "Enter song title: ";
+cin.ignore();
+getline(cin, title);
 
-    Song* foundsong = searchtree.findTitle(title);
+Song* foundsong = searchtree.findTitle(title);
 
-    if (foundsong == nullptr) {
-        cout << "Song doesn't exist!" << endl;
-    }
-    else {
-    cout << "Song found: " << foundsong->title<< " - " << foundsong->artist << endl;
-            SearchHistory.push(title);
-        }
-
-        break;
-    }
-
-    case 2: {
-    string artist;
-
-    cout << "Enter artist name: ";
-    cin.ignore();
-    getline(cin, artist);
-
-    vector<Song*> foundSongs = searchtree.searchArtist(artist);
-
-    if (foundSongs.empty()) {
-        cout << "Artist doesn't exist!" << endl;
-    }
-    else {
-    for (int i = 0; i < foundSongs.size(); i++) {
-    cout << foundSongs[i]->artist << " - "<< foundSongs[i]->title << endl;
-        }
-    SearchHistory.push(artist);
-    }
+if (foundsong == nullptr) {
+    cout << "Song doesn't exist!" << endl;
+}
+else {
+cout << "Song found: " << foundsong->title<< " - " << foundsong->artist << endl;
+        SearchHistory.push(title);
+}
 
     break;
-    }
+}
 
-    case 3: {
-    SearchHistory.displaySearchHistory();
-    break;
-    }
-    case 0:
-    break;
-    default:
-    cout << "Invalid choice!" << endl;
-    break;
-    }
-    } while (Searchchoice != 0);
+case 2: {
+string artist;
 
+cout << "Enter artist name: ";
+cin.ignore();
+getline(cin, artist);
+
+vector<Song*> foundSongs = searchtree.searchArtist(artist);
+
+if (foundSongs.empty()) {
+    cout << "Artist doesn't exist!" << endl;
+}
+else {
+for (int i = 0; i < foundSongs.size(); i++) {
+cout << foundSongs[i]->artist << " - "<< foundSongs[i]->title << endl;
     }
+SearchHistory.push(artist);
+}
+
+break;
+}
+
+case 3: {
+SearchHistory.displaySearchHistory();
+break;
+}
+case 0:
+break;
+default:
+cout << "Invalid choice!" << endl;
+break;
+}
+} while (Searchchoice != 0);
+
+}
 
 void favoritesOptions(Playlist<Song>& Favorites, Song library[], int SongNum){
 int choice;
@@ -536,7 +550,7 @@ cout << "Artist: " << library[i].artist << endl;
 cout << "-------------------" << endl;
 }
 cout << "Enter the ID of the song you want to favorite: ";
-cin >> ID;
+ID = Validate();
 
 Song* selectedSong = findSongByID(library, SongNum, ID);
 if (selectedSong == nullptr) {
@@ -563,7 +577,7 @@ break;
 Favorites.displayPlaylist();
 int ID;
 cout << "Enter the ID of the song you want to remove: ";
-cin >> ID;
+ID = Validate();
 
 Favorites.deleteSong(ID);
 break;
@@ -590,7 +604,7 @@ cout << "3. Sort least played to most played" << endl;
 cout << "0. Back to Main Menu" << endl;
 cout << "=====================================\n";
 cout << "Enter choice: ";
-cin>> choice;
+choice = Validate();
 
 switch (choice){
 case 1:{
@@ -611,7 +625,7 @@ Song sortedLibrary[SongNum];
 for(int i=0; i<SongNum; i++){
 sortedLibrary[i] = library[i];
 }
-sortLeastToMost(library , SongNum);
+sortLeastToMost(sortedLibrary , SongNum);
 displayLibrary(sortedLibrary , SongNum);
 }
 case 0:{

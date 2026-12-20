@@ -14,4 +14,6 @@ void searchOptions(SongBST<Song>& searchtree, SongStack<Song>& SearchHistory);
 void favoritesOptions(Playlist<Song>& Favorites, Song library[], int SongNum);
 void libraryOptions(Song library[], int SongNum);
 
+int Validate();
+
 #endif
