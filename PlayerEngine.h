@@ -25,7 +25,6 @@ public:
     Playlist<Song> myplaylist[MAX_PLAYLISTS];
     int playlistCount = 0;
     int activeplaylist = -1;
-    Playlist<Song> favorites;
     SongBST<Song> searchtree;
     SongStack<Song> searchHistory;
     SongStack<Song> recentlyPlayed;
@@ -52,10 +51,6 @@ public:
     ActionResult deleteSongFromPlaylist(int id);
     ActionResult removeDuplicates();
     double getActivePlaylistDuration();
-
-    // Favorites
-    ActionResult addFavorite(int id);
-    ActionResult removeFavorite(int id);
 
     // Playback & shuffle
     ActionResult playSongById(int id);

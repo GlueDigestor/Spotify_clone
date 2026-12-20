@@ -21,8 +21,7 @@ static void runConsoleApp(PlayerEngine& engine) {
         cout << "1. Playlist Options" << endl;
         cout << "2. Song Options" << endl;
         cout << "3. Search Options" << endl;
-        cout << "4. Favorites Options" << endl;
-        cout << "5. Library Options" << endl;
+        cout << "4. Library Options" << endl;
         cout << "0. Exit" << endl;
 
         cout << "Enter your choice: ";
@@ -39,9 +38,6 @@ static void runConsoleApp(PlayerEngine& engine) {
                 searchOptions(engine.searchtree, engine.searchHistory);
                 break;
             case 4:
-                favoritesOptions(engine.favorites, engine.library, PlayerEngine::SONG_NUM);
-                break;
-            case 5:
                 libraryOptions(engine.library, PlayerEngine::SONG_NUM);
                 break;
             case 0:

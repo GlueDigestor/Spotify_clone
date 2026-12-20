@@ -30,10 +30,6 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 1 0 1.414-1.414l-4.344-4.344a9.157 9.157 0 0 0 2.077-5.816c0-5.14-4.226-9.28-9.407-9.28zm-7.407 9.279c0-4.006 3.302-7.28 7.407-7.28s7.407 3.274 7.407 7.28-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.28z"/></svg>
             <span>Search</span>
           </button>
-          <button class="nav-btn" data-tab="favorites">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            <span>Liked Songs</span>
-          </button>
           <button class="nav-btn" data-tab="activity">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z"/></svg>
             <span>Activity &amp; Sort</span>
@@ -82,7 +78,7 @@
         </div>
         <div class="action-strip">
           <button class="play-fab" id="playFirstLibraryBtn" title="Play first song">▶</button>
-          <span class="strip-hint">Click any track to play real MP3 audio, favorite, or add to your active playlist</span>
+          <span class="strip-hint">Click any track to play real MP3 audio or add to your active playlist</span>
         </div>
         <div class="tracks-container" id="libraryList"></div>
       </section>
@@ -124,23 +120,6 @@
         </div>
 
         <div class="tracks-container" id="playlistList"></div>
-      </section>
-
-      <!-- Favorites Tab -->
-      <section class="tab" id="tab-favorites">
-        <div class="hero hero-rose">
-          <div class="cover-art cover-lg cover-fav">♥</div>
-          <div class="hero-meta">
-            <span class="hero-kicker">Playlist</span>
-            <h1>Liked Songs</h1>
-            <p class="hero-sub">Saved to your profile &bull; <span id="favCountText">0</span> songs</p>
-          </div>
-        </div>
-        <div class="action-strip">
-          <button class="play-fab" id="playFirstFavBtn" title="Play favorites">▶</button>
-          <span class="strip-hint">Songs you marked with ♥</span>
-        </div>
-        <div class="tracks-container" id="favoritesList"></div>
       </section>
 
       <!-- Search Tab -->

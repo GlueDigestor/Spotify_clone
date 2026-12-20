@@ -62,7 +62,6 @@ std::string buildStateJson(PlayerEngine& engine) {
        << "\"shuffleMode\":" << (engine.shuffleMode ? "true" : "false") << ","
        << "\"library\":" << json::songList(libPtrs) << ","
        << "\"playlist\":" << json::songList(activeSongs) << ","
-       << "\"favorites\":" << json::songList(engine.favorites.getSongs()) << ","
        << "\"recentlyPlayed\":" << json::songList(engine.recentlyPlayed.toSongVector()) << ","
        << "\"searchHistory\":" << json::stringList(engine.searchHistory.toStringVector()) << ","
        << "\"lastPlayed\":" << (lastSong ? json::song(*lastSong) : "null") << ","
@@ -143,14 +142,6 @@ int runGuiApp(PlayerEngine& engine) {
             std::ostringstream os;
             os << static_cast<int>(total);
             return makeResponse(true, "", os.str(), engine);
-        }},
-        {"addFavorite", [&](const std::string& req) {
-            ActionResult res = engine.addFavorite(json::argInt(req, 1));
-            return makeResponse(res.ok, res.message, "null", engine);
-        }},
-        {"removeFavorite", [&](const std::string& req) {
-            ActionResult res = engine.removeFavorite(json::argInt(req, 1));
-            return makeResponse(res.ok, res.message, "null", engine);
         }},
         {"playSong", [&](const std::string& req) {
             ActionResult res = engine.playSongById(json::argInt(req, 1));

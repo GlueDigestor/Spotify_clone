@@ -142,7 +142,7 @@ function renderSearchHistory() {
     `</div>`;
 }
 
-function renderLibraryGrid(container, songs, favIds) {
+function renderLibraryGrid(container, songs) {
   if (!songs || songs.length === 0) {
     container.innerHTML = `<div class="empty-msg">No songs in library</div>`;
     return;
@@ -150,7 +150,6 @@ function renderLibraryGrid(container, songs, favIds) {
 
   const activeId = appState?.lastPlayed?.id;
   const cards = songs.map((s) => {
-    const isFav = favIds.has(s.id);
     const playingCls = s.id === activeId ? "playing" : "";
     return `
       <div class="song-card ${playingCls}">
@@ -164,7 +163,6 @@ function renderLibraryGrid(container, songs, favIds) {
           <div class="song-card-plays">${fmtPlays(s.plays)} plays</div>
         </div>
         <div class="song-card-actions">
-          <button class="btn btn-ghost ${isFav ? "btn-fav-active" : ""}" data-act="${isFav ? "unfav" : "fav"}" data-id="${s.id}">${isFav ? "♥" : "♡"}</button>
           <button class="btn btn-ghost" data-act="add" data-id="${s.id}">+ Playlist</button>
         </div>
       </div>`;
@@ -182,11 +180,9 @@ function renderAll() {
     $("#usernameInput").value = appState.username;
   }
 
-  const favIds = new Set((appState.favorites || []).map((f) => f.id));
-
   $("#libraryCountText").textContent = appState.library.length;
   renderHeroCover($("#libraryHeroCover"), appState.library, "cover-library", "♪");
-  renderLibraryGrid($("#libraryList"), appState.library, favIds);
+  renderLibraryGrid($("#libraryList"), appState.library);
 
   renderSidebarPlaylists();
   $("#playlistTitle").textContent = appState.activePlaylistName || "No Playlist Selected";
@@ -195,11 +191,6 @@ function renderAll() {
   const plEmpty = appState.activePlaylistIndex >= 0 ? "Your playlist is empty" : "Create or select a playlist from the sidebar";
   renderSongTable($("#playlistList"), appState.playlist, plEmpty, () => [
     { label: "Remove", act: "delete", cls: "btn-danger" }
-  ]);
-
-  $("#favCountText").textContent = appState.favorites.length;
-  renderSongTable($("#favoritesList"), appState.favorites, "Your Favorites list is empty", () => [
-    { label: "Remove", act: "unfav", cls: "btn-danger" }
   ]);
 
   renderSongTable($("#recentList"), appState.recentlyPlayed, "No song played yet");
@@ -229,7 +220,7 @@ async function refreshPlaylistDuration() {
 }
 
 function switchTab(tabName) {
-  const titles = { library: "Song Library", playlist: "Your Playlists", favorites: "Liked Songs", search: "Search", activity: "Activity & Sort" };
+  const titles = { library: "Song Library", playlist: "Your Playlists", search: "Search", activity: "Activity & Sort" };
   $("#topbarContext").textContent = titles[tabName] || "Cooked by EUI";
   $$(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
   $$(".tab").forEach((t) => t.classList.toggle("active", t.id === `tab-${tabName}`));
@@ -243,7 +234,7 @@ document.addEventListener("click", async (e) => {
   if (actBtn) {
     const id = Number(actBtn.dataset.id);
     const act = actBtn.dataset.act;
-    const map = { play: "playSong", add: "addSong", delete: "deleteSong", fav: "addFavorite", unfav: "removeFavorite" };
+    const map = { play: "playSong", add: "addSong", delete: "deleteSong" };
     if (map[act]) {
       await callCpp(map[act], id);
       if (act === "add" || act === "delete") refreshPlaylistDuration();
@@ -304,10 +295,6 @@ $("#playFirstLibraryBtn").addEventListener("click", () => {
   if (appState?.library?.length) callCpp("playSong", appState.library[0].id);
 });
 $("#playFirstPlaylistBtn").addEventListener("click", () => callCpp("playPlaylist"));
-$("#playFirstFavBtn").addEventListener("click", () => {
-  if (appState?.favorites?.length) callCpp("playSong", appState.favorites[0].id);
-  else showToast("Your Favorites list is empty!", false);
-});
 
 $("#barPlayBtn").addEventListener("click", () => {
   if (!appState?.audio?.loaded && appState?.library?.length) {

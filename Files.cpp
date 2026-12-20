@@ -63,7 +63,7 @@ if (!file.is_open()) {
     file.close();
     return true;
 }
-bool saveUserData(string username,Playlist<Song> myPlaylist[],int playlistCount,Playlist<Song>& Favorites){
+bool saveUserData(string username,Playlist<Song> myPlaylist[],int playlistCount){
 ofstream file(username + ".txt");
 if(!file.is_open()){
     cout<<"Couldn't save user data"<<endl;
@@ -81,16 +81,10 @@ for(int j =0; j<IDs.size(); j++){
     file<<IDs[j] <<endl;
 }
 }
-vector<int> FavoriteIDs;
-Favorites.getSongIDs(FavoriteIDs);
-file<<FavoriteIDs.size()<<endl;
-for(int i=0; i<FavoriteIDs.size(); i++){
-    file<< FavoriteIDs[i] <<endl;
-}
 file.close();
 return true;
 }
-bool loadUserData(string username,Playlist<Song> myPlaylist[],int& playlistCount,Playlist<Song>& Favorites,Song library[],int SongNum){
+bool loadUserData(string username,Playlist<Song> myPlaylist[],int& playlistCount,Song library[],int SongNum){
 ifstream file(username + ".txt");
 if (!file.is_open()) {
    return false;
@@ -117,19 +111,6 @@ for(int j=0; j< songcount; j++){
             break;
         }
     }
-}
-}
-getline(file , line);
-int favoriteCount = stoi(line);
-for (int i = 0; i < favoriteCount; i++) {
-getline(file, line);
-int ID = stoi(line);
-
-for (int j = 0; j < SongNum; j++) {
-if (library[j].ID == ID) {
-Favorites.addSongBack(&library[j]);
-    break;
-}
 }
 }
 file.close();

@@ -33,13 +33,12 @@ ActionResult PlayerEngine::login(const std::string& name) {
     }
     playlistCount = 0;
     activeplaylist = -1;
-    favorites.clear();
     shuffledSongs.clear();
     shuffleMode = false;
     shuffleIndex = -1;
 
     username = name;
-    bool loaded = loadUserData(username, myplaylist, playlistCount, favorites, library, SONG_NUM);
+    bool loaded = loadUserData(username, myplaylist, playlistCount, library, SONG_NUM);
     if (playlistCount > 0) {
         activeplaylist = 0;
     }
@@ -49,7 +48,7 @@ ActionResult PlayerEngine::login(const std::string& name) {
 
 void PlayerEngine::saveAll() {
     if (!username.empty()) {
-        saveUserData(username, myplaylist, playlistCount, favorites);
+        saveUserData(username, myplaylist, playlistCount);
     }
     if (songsLoaded) {
         saveSongs(library, SONG_NUM);
@@ -180,31 +179,6 @@ ActionResult PlayerEngine::removeDuplicates() {
 double PlayerEngine::getActivePlaylistDuration() {
     if (activeplaylist == -1) return 0.0;
     return myplaylist[activeplaylist].getTotalDuration();
-}
-
-ActionResult PlayerEngine::addFavorite(int id) {
-    Song* selected = findSongByID(library, SONG_NUM, id);
-    if (selected == nullptr) {
-        return {false, "Song doesn't exist!"};
-    }
-    if (favorites.containsSong(id)) {
-        return {false, "This song is already in Favorites!"};
-    }
-    favorites.addSongBack(selected);
-    saveAll();
-    return {true, "Added to Favorites successfully!"};
-}
-
-ActionResult PlayerEngine::removeFavorite(int id) {
-    if (favorites.SongCount() == 0) {
-        return {false, "Your Favorites list is empty!"};
-    }
-    if (!favorites.containsSong(id)) {
-        return {false, "Song doesn't exist"};
-    }
-    favorites.deleteSong(id);
-    saveAll();
-    return {true, "Song deleted successfully"};
 }
 
 ActionResult PlayerEngine::playSongById(int id) {
