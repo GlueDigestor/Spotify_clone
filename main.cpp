@@ -22,7 +22,6 @@ if (!loadSongs(library, SongNum)) {
 
 Playlist<Song> myplaylist[10];
 int playlistCount = 0;
-Playlist<Song> Favorites;
 SongBST<Song> searchtree;
 SongStack<Song> SearchHistory;
 SongStack<Song> RecentlyPlayed;
@@ -38,7 +37,7 @@ cout<<"Enter your username: ";
 getline(cin ,username);
 cout<<endl;
 cout<<"Welcome,"<<username<<"!"<<endl;
-if (loadUserData(username, myplaylist, playlistCount, Favorites, library, SongNum)) {
+if (loadUserData(username, myplaylist, playlistCount, library, SongNum)) {
 cout << "Your saved data has been loaded!" << endl;
 }
 else {
@@ -50,8 +49,7 @@ do {
 cout << "1. Playlist Options" << endl;
 cout << "2. Song Options" << endl;
 cout << "3. Search Options" << endl;
-cout << "4. Favorites Options"<<endl;
-cout << "5. Library Options"<<endl;
+cout << "4. Library Options"<<endl;
 cout << "0. Exit" << endl;
 
 cout << "Enter your choice: ";
@@ -71,10 +69,6 @@ searchOptions(searchtree , SearchHistory);
 break;
 }
 case 4:{
-favoritesOptions(Favorites , library , SongNum);
-break;
-}
-case 5:{
 libraryOptions(library , SongNum);
 break;
 }
@@ -87,7 +81,7 @@ cout << "Invalid choice!" << endl;
 
 } while (choice != 0);
 
-saveUserData(username, myplaylist, playlistCount, Favorites);
+saveUserData(username, myplaylist, playlistCount);
 saveSongs(library, SongNum);
 shutdownAudio();
 return 0;
