@@ -20,7 +20,6 @@ void displayLibrary(Song library[] , int size);
 Song* findSongByID(Song Library[] , int size , int TargetID);
 void sortMostToLeast(Song library[], int size);
 void sortLeastToMost(Song library[], int size);
-void playSong(Song* song, SongStack<Song>& RecentlyPlayed);
 void initializeAudio();
 void shutdownAudio();
 void startSong(Song* song , SongStack<Song>& RecentlyPlayed);

@@ -70,32 +70,32 @@ void shutdownAudio() {
     ma_engine_uninit(&engine);
 }
 void startSong(Song* song , SongStack<Song>& RecentlyPlayed) {
-    if (song == nullptr) {
-        return;
-    }
+if (song == nullptr) {
+    return;
+}
 
-    if (soundLoaded) {
-        ma_sound_stop(&currentSound);
-        ma_sound_uninit(&currentSound);
-        soundLoaded = false;
-    }
+if (soundLoaded) {
+    ma_sound_stop(&currentSound);
+    ma_sound_uninit(&currentSound);
+    soundLoaded = false;
+}
 
-    ma_result result = ma_sound_init_from_file(&engine , song->filePath.c_str(),0,NULL,NULL,&currentSound);
+ma_result result = ma_sound_init_from_file(&engine , song->filePath.c_str(),0,NULL,NULL,&currentSound);
 
 
-    if (result != MA_SUCCESS) {
-        cout << "Failed to load song! Error: " << result << endl;
-        return;
-    }
+if (result != MA_SUCCESS) {
+    cout << "Failed to load song! Error: " << result << endl;
+    return;
+}
 
-    soundLoaded = true;
-    soundPaused = false;
-    ma_sound_start(&currentSound);
+soundLoaded = true;
+soundPaused = false;
+ma_sound_start(&currentSound);
 
-    song->plays++;
-    RecentlyPlayed.push(song);
+song->plays++;
+RecentlyPlayed.push(song);
 
-    cout << "Now playing: " << song->title << endl;
+cout << "Now playing: " << song->title << endl;
 }
 bool hasSongEnded() {
     if (!soundLoaded) {

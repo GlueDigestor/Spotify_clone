@@ -10,6 +10,24 @@
 
 using namespace std;
 
+
+
+bool isUsernameValid(string username){
+if(username.empty()){
+    return false;
+}
+for(int i=0; i<username.size(); i++){
+    char c = username[i];
+    if((c >= 'A' && c <= 'Z') ||( c>= 'a' && c <= 'z' ) || (c == '_')){
+        continue;
+    }
+    else{
+        return false;
+    }
+}
+return true;
+}
+
 int main()
 {
 int activeplaylist = -1;
@@ -33,8 +51,14 @@ for(int i=0; i<SongNum; i++){
 initializeAudio();
 string username;
 cout<<"=================== MP3 PLAYER ==================="<<endl;
-cout<<"Enter your username: ";
-getline(cin ,username);
+do{
+cout << "Enter your username: ";
+getline(cin, username);
+ if(!isUsernameValid(username)){
+  cout << "Use only letters, numbers, or underscores." << endl;
+}
+}while(!isUsernameValid(username));
+
 cout<<endl;
 cout<<"Welcome,"<<username<<"!"<<endl;
 if (loadUserData(username, myplaylist, playlistCount, library, SongNum)) {
