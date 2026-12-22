@@ -12,6 +12,7 @@ string searched;
 StackNode(T* s);
 };
 
+// Linked-list stack (LIFO) used for recently played tracks and search history
 template<class T>
 class SongStack {
 private:

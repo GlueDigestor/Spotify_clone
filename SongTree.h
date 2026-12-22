@@ -16,6 +16,7 @@ TreeNode<T>* right;
 TreeNode(T* s);
 };
 
+// Complete binary tree used to generate shuffled playback orders via traversals
 template<class T>
 class SongTree {
 private:

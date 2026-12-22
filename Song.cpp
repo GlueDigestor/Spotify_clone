@@ -29,6 +29,7 @@ for(int i=0; i<size; i++){
 return nullptr;
 }
 
+// Insertion sort by play count (most played first)
 void sortMostToLeast(Song library[], int size) {
 for (int i = 1; i < size; i++) {
     Song key = library[i];
@@ -43,6 +44,7 @@ while (j >= 0 && library[j].plays < key.plays) {
 }
 }
 
+// Insertion sort by play count (least played first)
 void sortLeastToMost(Song library[], int size) {
 for (int i = 1; i < size; i++) {
     Song key = library[i];
@@ -74,6 +76,7 @@ if (song == nullptr) {
     return;
 }
 
+// Stop and free any previous audio before loading the new track
 if (soundLoaded) {
     ma_sound_stop(&currentSound);
     ma_sound_uninit(&currentSound);
@@ -125,6 +128,7 @@ else{
 
 }
 
+// Temporarily open a decoder to compute the track duration in seconds
 int getSongDuration(string filePath) {
 
     ma_decoder decoder;

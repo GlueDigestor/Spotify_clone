@@ -94,6 +94,7 @@ void SongBST<T>::inorderArtist() {
     inorderArtist(ArtistRoot);
 }
 
+// Standard BST search by exact song title
 template<class T>
 T* SongBST<T>::findTitle(BSTNode<T>* p, string t) {
 
@@ -118,6 +119,7 @@ T* SongBST<T>::findTitle(string t) {
     return findTitle(TitleRoot, t);
 }
 
+// Traverse the artist BST in-order to collect all songs matching the artist
 template<class T>
 void SongBST<T>::searchArtist(BSTNode<T>* p,string a,vector<T*>& songs) {
 

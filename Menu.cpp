@@ -7,6 +7,7 @@
 
 using namespace std;
 
+// Keeps asking until the user enters a valid integer
 int Validate() {
 int choice;
 
@@ -227,6 +228,7 @@ if(deletechoice < 1 || deletechoice > playlistCount){
 cout<<"invalid playlist"<<endl;
 break;
 }
+// Update activeplaylist so it still points to the same playlist after shifting
 int deleteindex =deletechoice -1;
 if(activeplaylist == deleteindex){
     activeplaylist = -1;
@@ -399,6 +401,7 @@ if (myPlaylist[activeplaylist].SongCount() == 0) {
 break;
 }
 
+// Build a binary tree from the playlist and flatten it using the chosen traversal order
 SongTree<Song> shuffle;
 myPlaylist[activeplaylist].buildTree(shuffle);
 
@@ -553,6 +556,7 @@ displayLibrary(library , SongNum);
 break;
 }
 case 2:{
+// Sort a copy so the original library array order doesn't change
 Song sortedLibrary[SongNum];
 for(int i=0; i<SongNum; i++){
 sortedLibrary[i] = library[i];

@@ -15,6 +15,7 @@ SongTree<T>::SongTree() {
 }
 
 
+// Insert level-by-level (BFS) to keep the tree balanced
 template<class T>
 void SongTree<T>::insert(T* song) {
 
@@ -52,6 +53,7 @@ q.push(current->right);
 }
 
 
+// Tree traversals below produce different shuffle orders
 template<class T>
 void SongTree<T>::preorder(TreeNode<T>* p, vector<T*>& songs) {
 

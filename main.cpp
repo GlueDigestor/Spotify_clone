@@ -12,6 +12,7 @@ using namespace std;
 
 
 
+// Allow only letters and underscores so usernames map cleanly to filenames
 bool isUsernameValid(string username){
 if(username.empty()){
     return false;
@@ -33,6 +34,7 @@ int main()
 int activeplaylist = -1;
 int SongNum = 14;
 Song library[SongNum];
+// Load songs from Songs.txt and index them into the search BST
 if (!loadSongs(library, SongNum)) {
     cout << "Failed to load Songs.txt. Make sure the file exists next to the program." << endl;
     return 1;
@@ -105,6 +107,7 @@ cout << "Invalid choice!" << endl;
 
 } while (choice != 0);
 
+// Save playlists and updated play counts before shutting down audio
 saveUserData(username, myplaylist, playlistCount);
 saveSongs(library, SongNum);
 shutdownAudio();
