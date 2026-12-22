@@ -24,6 +24,7 @@ void Playlist<T>::addSongFront(T* song) {
     Node<T>* p = new Node<T>(song);
 
 if (head == nullptr) {
+    // First node points to itself to keep the list circular
     head = tail = p;
 head->next = head;
     head->prev = tail;
@@ -80,6 +81,7 @@ if (location == size) {
 
 Node<T>* p = head;
 
+// Stop one node before the target index
 for (int i = 0; i < location - 1; i++) {
     p = p->next;
 }
@@ -142,6 +144,7 @@ cout << "Song doesn't exist" << endl;
     return;
 }
 
+// Re-link neighbors depending on whether p is the only node, head, tail, or middle
 if (head == tail) {
     head = tail = nullptr;
 }
@@ -160,6 +163,7 @@ else {
     p->next->prev = p->prev;
 }
 
+// Clear current pointer if we just deleted the active song
 if (current == p) {
     current = nullptr;
 }
@@ -177,6 +181,7 @@ if (head == nullptr) {
         return;
 }
 
+// Copy songs into a binary tree so shuffle can use tree traversals
 Node<T>* p = head;
 
 do {
@@ -213,6 +218,7 @@ T* Playlist<T>::nextSong() {
         return nullptr;
     }
 
+    // Start at head if nothing is playing yet; otherwise wrap around via circular next
     if (current == nullptr) {
         current = head;
     }
@@ -228,6 +234,7 @@ if (head == nullptr) {
     return nullptr;
 }
 
+// Start at tail if nothing is playing yet; otherwise step backward
 if (current == nullptr) {
     current = tail;
     }
@@ -292,6 +299,7 @@ if (head == nullptr || head == tail) {
     return false;
 }
 
+// For each song p, scan ahead with q and unlink any duplicate song IDs
 Node<T>* p = head;
 
 do {
@@ -357,6 +365,7 @@ vector<T*> Playlist<T>::getSongs() {
 template<class T>
 void Playlist<T>::clear() {
     if (head == nullptr) return;
+    // Stop once we loop back to head so we don't infinite-loop on the circular list
     Node<T>* p = head;
     do {
         Node<T>* temp = p;

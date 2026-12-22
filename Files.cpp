@@ -7,6 +7,7 @@
 
 using namespace std;
 
+// Validate digits before calling stoi() so corrupted lines don't crash
 bool readNumber(ifstream& file, int& number) {
     string line;
 
@@ -32,6 +33,7 @@ bool readNumber(ifstream& file, int& number) {
     return true;
 }
 
+// Add a 1/0 uppercase bitmask so case-insensitive filesystems (Windows) keep profiles separate
 string getUserFilename(string username) {
     string filename = username + "_";
 
@@ -66,6 +68,7 @@ if (line.empty()){
 stringstream ss(line);
 string temp;
 
+// Parse pipe-separated fields: ID|title|artist|plays|filePath
 getline(ss, temp, '|');
 library[i].ID = stoi(temp);
 
@@ -129,6 +132,7 @@ if (!file.is_open()) {
    return false;
 }
 
+// Validate playlist count, song counts, and IDs in case the profile file is empty or corrupted
 if (!readNumber(file, playlistCount)) {
     cout << "Corrupted or empty file" << endl;
     playlistCount = 0;

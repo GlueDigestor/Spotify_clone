@@ -14,12 +14,14 @@ PlayerEngine::PlayerEngine() {
 }
 
 PlayerEngine::~PlayerEngine() {
+    // Save current user's playlists before switching profiles
     if (!username.empty()) {
         saveAll();
     }
     shutdownAudio();
 }
 
+// Allow only letters, numbers, and underscores so usernames map cleanly to filenames
 bool PlayerEngine::isUsernameValid(const std::string& name) {
     if (name.empty()) {
         return false;
@@ -40,6 +42,7 @@ ActionResult PlayerEngine::login(const std::string& name) {
     if (!isUsernameValid(name)) {
         return {false, "Use only letters, numbers, or underscores."};
     }
+    // Save current user's playlists before switching profiles
     if (!username.empty()) {
         saveAll();
     }
@@ -309,6 +312,7 @@ ActionResult PlayerEngine::togglePause() {
     return {true, isAudioPaused() ? "Song paused" : "Song resumed"};
 }
 
+// Auto-advance to the next track once the current song finishes playing
 ActionResult PlayerEngine::tickAutoAdvance() {
     if (isAudioLoaded() && !isAudioPaused() && hasSongEnded()) {
         return nextSong();
@@ -316,6 +320,7 @@ ActionResult PlayerEngine::tickAutoAdvance() {
     return {false, ""};
 }
 
+// Build a binary tree from the active playlist and flatten it with the chosen traversal
 std::vector<Song*> PlayerEngine::shuffleActivePlaylist(const std::string& mode, bool autoPlay) {
     if (activeplaylist == -1 || myplaylist[activeplaylist].SongCount() == 0) {
         return {};

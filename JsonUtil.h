@@ -72,6 +72,7 @@ inline std::string stringList(const std::vector<std::string>& items) {
     return os.str();
 }
 
+// Extract argument at `index` from webview's JSON array payload (e.g. ["playSong", 3])
 inline std::string argString(const std::string& req, size_t index) {
     size_t pos = req.find('[');
     if (pos == std::string::npos) return "";

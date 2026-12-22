@@ -15,6 +15,7 @@ BSTNode<T>* right;
 BSTNode(T* s);
 };
 
+// Two Binary Search Trees (by title and by artist) for fast song lookup
 template<class T>
 class SongBST {
 private:

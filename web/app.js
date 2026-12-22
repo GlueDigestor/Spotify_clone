@@ -56,6 +56,7 @@ function showToast(message, ok = true) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
 }
 
+// Send an action to C++ and re-render the UI from the returned engine state
 async function callCpp(action, ...args) {
   const res = await window.cppDispatch(action, ...args);
   if (res.state) {
@@ -229,6 +230,7 @@ function switchTab(tabName) {
 }
 
 // Single delegated click handler
+// Single delegated click handler for track buttons, sidebar playlists, and search history
 document.addEventListener("click", async (e) => {
   const actBtn = e.target.closest("[data-act]");
   if (actBtn) {

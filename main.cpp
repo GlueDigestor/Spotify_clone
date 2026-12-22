@@ -53,6 +53,7 @@ static void runConsoleApp(PlayerEngine& engine) {
         }
     } while (choice != 0);
 
+    // Save playlists and updated play counts on exit
     engine.saveAll();
 }
 
@@ -60,6 +61,7 @@ int main(int argc, char* argv[]) {
     // WebView2 requires STA (COINIT_APARTMENTTHREADED); initialize it before miniaudio's COM init.
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 
+    // Initialize library and audio engine, then launch either GUI or Console mode
     PlayerEngine engine;
     if (!engine.songsLoaded) {
         cout << "Failed to load Songs.txt. Make sure the file exists next to the program." << endl;

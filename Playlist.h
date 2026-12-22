@@ -20,6 +20,7 @@ struct Node {
     }
 };
 
+// Circular doubly linked list storing pointers to songs in a playlist
 template<class T>
 class Playlist {
 private:

@@ -31,6 +31,7 @@ std::string buildPlaylistsJson(PlayerEngine& engine) {
     return os.str();
 }
 
+// Serialize the full C++ engine state as JSON for the WebView frontend
 std::string buildStateJson(PlayerEngine& engine) {
     std::vector<Song*> libPtrs;
     libPtrs.reserve(PlayerEngine::SONG_NUM);
@@ -196,6 +197,7 @@ int runGuiApp(PlayerEngine& engine) {
         }}
     };
 
+    // Single JS-to-C++ bridge: every UI action routes through cppDispatch(action, ...args)
     w.bind("cppDispatch", [&](const std::string& req) -> std::string {
         std::string action = json::argString(req, 0);
         auto it = handlers.find(action);
