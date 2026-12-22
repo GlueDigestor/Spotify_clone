@@ -1,5 +1,6 @@
 #include "PlayerEngine.h"
 #include "Files.h"
+#include <filesystem>
 
 PlayerEngine::PlayerEngine() {
     songsLoaded = loadSongs(library, SONG_NUM);
@@ -19,9 +20,25 @@ PlayerEngine::~PlayerEngine() {
     shutdownAudio();
 }
 
+bool PlayerEngine::isUsernameValid(const std::string& name) {
+    if (name.empty()) {
+        return false;
+    }
+    for (char c : name) {
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_') {
+            continue;
+        }
+        return false;
+    }
+    return true;
+}
+
 ActionResult PlayerEngine::login(const std::string& name) {
     if (name.empty()) {
         return {false, "Please enter a username"};
+    }
+    if (!isUsernameValid(name)) {
+        return {false, "Use only letters, numbers, or underscores."};
     }
     if (!username.empty()) {
         saveAll();
@@ -38,12 +55,18 @@ ActionResult PlayerEngine::login(const std::string& name) {
     shuffleIndex = -1;
 
     username = name;
+    bool fileExisted = std::filesystem::exists(getUserFilename(username));
     bool loaded = loadUserData(username, myplaylist, playlistCount, library, SONG_NUM);
     if (playlistCount > 0) {
         activeplaylist = 0;
     }
-    return {true, loaded ? ("Welcome back, " + username + "! Saved data loaded.")
-                         : ("Welcome, " + username + "! Starting a new profile.")};
+    if (loaded) {
+        return {true, "Welcome back, " + username + "! Saved data loaded."};
+    }
+    if (fileExisted) {
+        return {true, "Profile file for " + username + " was corrupted or empty. Starting fresh."};
+    }
+    return {true, "Welcome, " + username + "! Starting a new profile."};
 }
 
 void PlayerEngine::saveAll() {

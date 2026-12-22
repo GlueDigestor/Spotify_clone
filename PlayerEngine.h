@@ -39,6 +39,7 @@ public:
     ~PlayerEngine();
 
     // User & persistence
+    static bool isUsernameValid(const std::string& name);
     ActionResult login(const std::string& name);
     void saveAll();
 

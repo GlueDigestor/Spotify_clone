@@ -10,8 +10,13 @@ using namespace std;
 static void runConsoleApp(PlayerEngine& engine) {
     string username;
     cout << "=================== MP3 PLAYER ===================" << endl;
-    cout << "Enter your username: ";
-    getline(cin, username);
+    do {
+        cout << "Enter your username: ";
+        getline(cin, username);
+        if (!PlayerEngine::isUsernameValid(username)) {
+            cout << "Use only letters, numbers, or underscores." << endl;
+        }
+    } while (!PlayerEngine::isUsernameValid(username));
     cout << endl;
     cout << engine.login(username).message << endl;
 

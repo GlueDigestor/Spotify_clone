@@ -7,6 +7,45 @@
 
 using namespace std;
 
+bool readNumber(ifstream& file, int& number) {
+    string line;
+
+    if (!getline(file, line)) {
+        return false;
+    }
+
+    if (line.empty()) {
+        return false;
+    }
+
+    for (size_t i = 0; i < line.length(); i++) {
+        if (line[i] < '0' || line[i] > '9') {
+            return false;
+        }
+    }
+
+    try {
+        number = stoi(line);
+    } catch (...) {
+        return false;
+    }
+    return true;
+}
+
+string getUserFilename(string username) {
+    string filename = username + "_";
+
+    for (size_t i = 0; i < username.length(); i++) {
+        if (username[i] >= 'A' && username[i] <= 'Z') {
+            filename += '1';
+        } else {
+            filename += '0';
+        }
+    }
+
+    return filename + ".txt";
+}
+
 bool loadSongs(Song library[], int size) {
 
 ifstream file("Songs.txt");
@@ -64,7 +103,7 @@ if (!file.is_open()) {
     return true;
 }
 bool saveUserData(string username,Playlist<Song> myPlaylist[],int playlistCount){
-ofstream file(username + ".txt");
+ofstream file(getUserFilename(username));
 if(!file.is_open()){
     cout<<"Couldn't save user data"<<endl;
     return false;
@@ -85,33 +124,65 @@ file.close();
 return true;
 }
 bool loadUserData(string username,Playlist<Song> myPlaylist[],int& playlistCount,Song library[],int SongNum){
-ifstream file(username + ".txt");
+ifstream file(getUserFilename(username));
 if (!file.is_open()) {
    return false;
 }
-string line;
 
-getline(file , line);
-playlistCount = stoi(line);
-for(int i=0; i<playlistCount; i++){
-string playlistname;
-getline(file , playlistname);
-myPlaylist[i].editPlaylistName(playlistname);
+if (!readNumber(file, playlistCount)) {
+    cout << "Corrupted or empty file" << endl;
+    playlistCount = 0;
+    return false;
+}
+if (playlistCount > 10) {
+    cout << "Invalid playlist count" << endl;
+    playlistCount = 0;
+    return false;
+}
 
-getline(file , line);
-int songcount = stoi(line);
+for (int i = 0; i < playlistCount; i++) {
+    string playlistname;
+    if (!getline(file, playlistname)) {
+        cout << "Corrupted or empty file" << endl;
+        for (int p = 0; p <= i; p++) {
+            myPlaylist[p].clear();
+            myPlaylist[p].editPlaylistName("");
+        }
+        playlistCount = 0;
+        return false;
+    }
+    myPlaylist[i].editPlaylistName(playlistname);
 
-for(int j=0; j< songcount; j++){
-    getline(file , line);
-    int ID= stoi(line);
+    int songcount;
+    if (!readNumber(file, songcount)) {
+        cout << "Invalid song count" << endl;
+        for (int p = 0; p <= i; p++) {
+            myPlaylist[p].clear();
+            myPlaylist[p].editPlaylistName("");
+        }
+        playlistCount = 0;
+        return false;
+    }
 
-    for(int k=0; k<SongNum; k++){
-        if(library[k].ID == ID){
-            myPlaylist[i].addSongBack(&library[k]);
-            break;
+    for (int j = 0; j < songcount; j++) {
+        int ID;
+        if (!readNumber(file, ID)) {
+            cout << "Invalid song ID" << endl;
+            for (int p = 0; p <= i; p++) {
+                myPlaylist[p].clear();
+                myPlaylist[p].editPlaylistName("");
+            }
+            playlistCount = 0;
+            return false;
+        }
+
+        for (int k = 0; k < SongNum; k++) {
+            if (library[k].ID == ID) {
+                myPlaylist[i].addSongBack(&library[k]);
+                break;
+            }
         }
     }
-}
 }
 file.close();
 return true;
